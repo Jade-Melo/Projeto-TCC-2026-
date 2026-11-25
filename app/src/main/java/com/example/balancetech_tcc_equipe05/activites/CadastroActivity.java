@@ -1,9 +1,7 @@
-package com.example.balancetech_tcc_equipe05.activites;
-
+package com.example.balancetech_tcc_equipe05;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -11,9 +9,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.balancetech_tcc_equipe05.R;
+import com.example.balancetech_tcc_equipe05.activites.LoginActivity;
+import com.example.balancetech_tcc_equipe05.activites.QuestionarioActivity;
 import com.example.balancetech_tcc_equipe05.activites.classes.AppDatabase;
 import com.example.balancetech_tcc_equipe05.activites.classes.Usuario;
 import com.example.balancetech_tcc_equipe05.activites.classes.UsuarioDAO;
+import com.example.balancetech_tcc_equipe05.activites.classes.UsuarioValidador;
 
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
@@ -72,15 +73,17 @@ public class CadastroActivity extends AppCompatActivity {
 
         String senha = edtSenha.getText().toString().trim();
 
-        if (nome.isEmpty() || email.isEmpty() || senha.isEmpty()) {
+        if (!UsuarioValidador.isNomeValido(nome) || email.isEmpty() || senha.isEmpty()) {
             Toast.makeText(this,
                     "Por favor, preencha todos os campos!",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            Toast.makeText(this, "Digite um e-mail válido!", Toast.LENGTH_SHORT).show();
+        if (!UsuarioValidador.isEmailValido(email)) {
+            Toast.makeText(this,
+                    "Digite um e-mail válido!",
+                    Toast.LENGTH_SHORT).show();
             return;
         }
 

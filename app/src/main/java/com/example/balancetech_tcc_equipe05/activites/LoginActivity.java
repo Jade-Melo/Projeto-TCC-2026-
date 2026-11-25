@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.balancetech_tcc_equipe05.CadastroActivity;
 import com.example.balancetech_tcc_equipe05.R;
 import com.example.balancetech_tcc_equipe05.activites.classes.AppDatabase;
 import com.example.balancetech_tcc_equipe05.activites.classes.Usuario;
