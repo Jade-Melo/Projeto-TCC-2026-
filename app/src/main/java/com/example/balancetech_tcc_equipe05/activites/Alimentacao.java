@@ -10,7 +10,7 @@ import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
 
-final class Alimentacao {
+public final class Alimentacao {
 
     static final String EXTRA_REFEICAO = "alimentacao.refeicao";
     static final String EXTRA_PORCOES = "alimentacao.porcoes";
@@ -150,7 +150,7 @@ final class Alimentacao {
         return formato.format(valor);
     }
 
-    static boolean positivo(double valor) {
+    public static boolean positivo(double valor) {
         return valor > 0 && !Double.isInfinite(valor);
     }
 
