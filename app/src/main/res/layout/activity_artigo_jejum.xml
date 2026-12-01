@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- CABEÇALHO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:id="@+id/btnVoltarArtigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="‹  Voltar"
+                android:textColor="#263238"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="Nutrição &amp; Hábitos"
+                android:textColor="#438B5B"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_categoria_artigo"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♧"
+                android:textSize="21sp"
+                android:textColor="#607078" />
+
+        </LinearLayout>
+
+        <!-- IMAGEM DE CAPA -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp">
+
+            <ImageView
+                android:id="@+id/imgCapaArtigo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/imagem_jejum"
+                android:contentDescription="Imagem ilustrativa de alimentação saudável" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_leitura"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="◷  3 min de leitura"
+                android:textColor="#526B58"
+                android:textSize="10sp" />
+
+        </FrameLayout>
+
+        <!-- TÍTULO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:text="O que a ciência diz sobre o jejum intermitente?"
+            android:textColor="@color/texto_titulo"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="5dp"
+            android:text="Uma análise científica atualizada sobre os efeitos do jejum intermitente na saúde e na alimentação."
+            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textSize="14sp"
+            android:lineSpacingExtra="2dp" />
+
+        <!-- INTRODUÇÃO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="18dp"
+            android:text="O jejum intermitente é um padrão alimentar que alterna períodos de alimentação com períodos de restrição ou ausência de ingestão de alimentos. Nos últimos anos, ganhou popularidade por sua associação com o controle do peso. Entretanto, seus efeitos e benefícios precisam ser avaliados com base em evidências científicas."
+            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp" />
+
+        <!-- O QUE A REVISÃO ENCONTROU -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="15dp"
+            android:text="O que a revisão encontrou?"
+            android:textColor="@color/texto_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- ITEM 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="Foram analisados 22 estudos clínicos, envolvendo 1.995 participantes adultos de diferentes países."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- ITEM 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="Em comparação com orientações alimentares convencionais, o jejum intermitente apresentou pouca ou nenhuma diferença na perda de peso."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- ITEM 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="Os resultados sobre qualidade de vida e possíveis efeitos adversos ainda apresentam incertezas."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- LIMITAÇÕES DA PESQUISA -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:text="Limitações da pesquisa"
+            android:textColor="@color/texto_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- CUIDADO 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="A maioria dos estudos avaliou resultados em períodos de até 12 meses, limitando as conclusões sobre efeitos a longo prazo."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- CUIDADO 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="Os pesquisadores identificaram limitações metodológicas e evidências de baixa ou muito baixa certeza para diversos resultados."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- CUIDADO 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="A revisão avaliou adultos com sobrepeso ou obesidade. Seus resultados não devem ser generalizados para crianças e adolescentes."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- CARD BALANCETECH -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="13dp"
+            android:layout_marginTop="15dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_pratica_artigo">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_icone_pratica"
+                    android:text="✦"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="NA PRÁTICA COM O BALANCE TECH"
+                    android:textColor="#397B4D"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="A alimentação equilibrada não depende de estratégias restritivas. Priorizar a variedade de alimentos, a qualidade nutricional e as necessidades individuais é fundamental para uma relação saudável com a alimentação."
+                android:textColor="@color/texto_titulo"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+
+        <!-- CARD FONTE CIENTÍFICA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="13dp"
+            android:layout_marginTop="14dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_fonte_artigo">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="▤  FONTE CIENTÍFICA"
+                android:textColor="#397B4D"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Intermittent fasting for adults with overweight or obesity"
+                android:textColor="#17232D"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Cochrane Database of Systematic Reviews • 2026"
+                android:textColor="#536579"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/btnFonteCientifica"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_botao_fonte"
+                android:gravity="center"
+                android:text="Ler estudo original  ↗"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:backgroundTint="@color/fundo_botao_principal" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

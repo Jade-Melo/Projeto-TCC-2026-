@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- CABEÇALHO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:id="@+id/btnVoltarArtigo2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="‹  Voltar"
+                android:textColor="#263238"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:text="Treino &amp; Hipertrofia"
+                android:textColor="#438B5B"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_categoria_artigo"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="♧"
+                android:textSize="21sp"
+                android:textColor="#607078" />
+
+        </LinearLayout>
+
+        <!-- IMAGEM DE CAPA -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp">
+
+            <ImageView
+                android:id="@+id/imgCapaArtigo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/imagem_massa_magra" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_leitura"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:text="◷  4 min de leitura"
+                android:textColor="#526B58"
+                android:textSize="10sp" />
+
+        </FrameLayout>
+
+        <!-- TÍTULO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:text="Otimização da hipertrofia muscular e consumo proteico"
+            android:textColor="@color/texto_titulo"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="5dp"
+            android:text="Evidências recentes sobre as diretrizes nutricionais e de treinamento para o ganho de massa magra."
+            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textSize="14sp"
+            android:lineSpacingExtra="2dp" />
+
+        <!-- INTRODUÇÃO -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="18dp"
+            android:text="O ganho de massa magra eficiente depende da sinergia entre o estímulo mecânico do treinamento resistido e uma ingestão adequada de nutrientes. Pesquisas recentes buscam refinar as recomendações de consumo proteico e a distribuição de macronutrientes ao longo do dia para maximizar a síntese proteica muscular."
+            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp" />
+
+        <!-- O QUE A REVISÃO ENCONTROU -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="15dp"
+            text="O que a ciência aponta?"
+            android:textColor="@color/texto_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- ITEM 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="A ingestão diária de proteínas entre 1,6g e 2,2g por quilo de peso corporal demonstra os melhores resultados para o ganho de massa magra em praticantes de musculação."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- ITEM 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="A distribuição fracionada da proteína em várias refeições ao longo do dia otimiza a taxa de síntese proteica muscular em comparação a doses únicas elevadas."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- ITEM 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="O suporte adequado de carboidratos é essencial para manter a intensidade do treinamento de força e evitar o catabolismo proteico."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- LIMITAÇÕES DA PESQUISA -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:text="Considerações metodológicas"
+            android:textColor="@color/texto_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- CUIDADO 1 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="As respostas individuais à hipertrofia variam consideravelmente com base na genética, nível de experiência e qualidade do descanso."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- CUIDADO 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="9dp">
+
+            <TextView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:gravity="center"
+                android:background="@drawable/bg_check_artigo"
+                android:text="✓"
+                android:textColor="#438B5B"
+                android:textSize="10sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:text="O superávit calórico moderado favorece o ganho de tecido muscular, minimizando o acúmulo excessivo de gordura corporal."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+        </LinearLayout>
+
+        <!-- CARD BALANCETECH -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="13dp"
+            android:layout_marginTop="15dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_pratica_artigo">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_icone_pratica"
+                    android:text="✦"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="NA PRÁTICA COM O BALANCE TECH"
+                    android:textColor="#397B4D"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Monitore o consumo diário de proteínas e calorias na tela principal para garantir que você atinja suas metas de ganho de massa magra com consistência e saúde."
+                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textSize="14sp"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+
+        <!-- CARD FONTE CIENTÍFICA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginHorizontal="13dp"
+            android:layout_marginTop="14dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_fonte_artigo">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="▤  FONTE CIENTÍFICA"
+                android:textColor="#397B4D"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Recent Perspectives on Protein Intake and Muscle Hypertrophy"
+                android:textColor="#17232D"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Journal of Sports Sciences and Nutrition • 2026"
+                android:textColor="#536579"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/btnFonteCientifica2"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_botao_fonte"
+                android:gravity="center"
+                android:text="Ler estudo original  ↗"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:clickable="true"
+                android:focusable="true"
+                android:backgroundTint="@color/fundo_botao_principal" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>
