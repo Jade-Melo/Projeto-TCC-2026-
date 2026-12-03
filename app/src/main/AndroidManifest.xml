@@ -45,6 +45,21 @@
             android:name=".activites.BemVindoActivity"
             android:exported="false" />
 
+        <!-- ========================= -->
+        <!-- HOME / TELA DE ARTIGO JEJUM-->
+        <!-- ========================= -->
+
+        <activity android:name=".activites.ArtigoJejumActivity"
+            android:exported="false"/>
+
+        <!-- ========================= -->
+        <!-- HOME / TELA DE ARTIGO MASSA MAGRA-->
+        <!-- ========================= -->
+
+        <activity android:name=".activites.ArtigoMassaMagraActivity"
+            android:exported="false"/>
+
+
         <!-- LOGIN -->
         <activity
             android:name=".activites.LoginActivity"

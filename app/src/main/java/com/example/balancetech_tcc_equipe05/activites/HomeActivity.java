@@ -204,6 +204,7 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+
         // =========================
         // CARD JEJUM
         // =========================
@@ -212,8 +213,12 @@ public class HomeActivity extends AppCompatActivity {
 
         cardJejum.setOnClickListener(v -> {
 
-            // Conteúdo sobre jejum será conectado posteriormente.
+            Intent intent = new Intent
+                    (HomeActivity.this,ArtigoJejumActivity.class
 
+                    );
+
+            startActivity(intent);
         });
 
         // =========================
@@ -224,9 +229,9 @@ public class HomeActivity extends AppCompatActivity {
                 findViewById(R.id.cardMassaMagra);
 
         cardMassaMagra.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, ArtigoMassaMagraActivity.class);
 
-            // Conteúdo sobre massa magra será conectado posteriormente.
-
+            startActivity(intent);
         });
     }
 
