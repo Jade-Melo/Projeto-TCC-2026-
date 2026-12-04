@@ -92,7 +92,7 @@
 
         <!-- CADASTRO -->
         <activity
-            android:name=".activites.CadastroActivity"
+            android:name=".CadastroActivity"
             android:exported="false" />
 
         <!-- HOME -->
