@@ -22,8 +22,9 @@ public class FotoPerfil {
     private FotoPerfil() {
     }
 
-    // Mantém a possibilidade de salvar uma URI original.
+    // Salva a URI original da imagem.
     public static void salvar(Context context, int usuarioId, Uri uri) {
+
         SharedPreferences preferencias =
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
 
@@ -32,7 +33,7 @@ public class FotoPerfil {
                 .apply();
     }
 
-    // Salva a imagem já ajustada em um arquivo interno do aplicativo.
+    // Salva a imagem ajustada no armazenamento interno.
     public static void salvarBitmap(Context context, int usuarioId, Bitmap bitmap)
             throws Exception {
 
@@ -55,7 +56,7 @@ public class FotoPerfil {
                 .apply();
     }
 
-    // Recupera a URI da foto da conta.
+    // Recupera a URI da foto.
     public static Uri obter(Context context, int usuarioId) {
 
         SharedPreferences preferencias =
@@ -77,7 +78,7 @@ public class FotoPerfil {
         }
     }
 
-    // Aplica o formato circular à ImageView.
+    // Aplica o recorte circular.
     public static void aplicarFormatoRedondo(ImageView imagem) {
 
         imagem.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -85,19 +86,34 @@ public class FotoPerfil {
         imagem.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
+
+                int largura = view.getWidth();
+                int altura = view.getHeight();
+
+                int tamanho = Math.min(largura, altura);
+
+                int esquerda = (largura - tamanho) / 2;
+                int topo = (altura - tamanho) / 2;
+
                 outline.setOval(
-                        0,
-                        0,
-                        view.getWidth(),
-                        view.getHeight()
+                        esquerda,
+                        topo,
+                        esquerda + tamanho,
+                        topo + tamanho
                 );
             }
         });
 
         imagem.setClipToOutline(true);
+
+        // Atualiza o recorte depois que a View receber suas dimensões.
+        imagem.post(() -> {
+            imagem.invalidateOutline();
+            imagem.invalidate();
+        });
     }
 
-    // Exibe a foto salva ou a imagem padrão.
+    // Carrega a foto salva ou a imagem padrão.
     public static void carregar(
             Context context,
             int usuarioId,
@@ -110,34 +126,44 @@ public class FotoPerfil {
         Uri foto = obter(context, usuarioId);
 
         if (foto != null) {
+
             try {
+
                 if ("file".equalsIgnoreCase(foto.getScheme())) {
 
                     Bitmap bitmap = BitmapFactory.decodeFile(foto.getPath());
 
                     if (bitmap != null) {
                         imagem.setImageBitmap(bitmap);
-                        return;
+                    } else {
+                        imagem.setImageResource(imagemPadrao);
                     }
 
                 } else {
 
                     imagem.setImageURI(foto);
 
-                    if (imagem.getDrawable() != null) {
-                        return;
+                    if (imagem.getDrawable() == null) {
+                        imagem.setImageResource(imagemPadrao);
                     }
                 }
 
             } catch (Exception erro) {
+
                 android.util.Log.e(
                         "BalanceTech",
                         "Não foi possível carregar a foto.",
                         erro
                 );
+
+                imagem.setImageResource(imagemPadrao);
             }
+
+        } else {
+            imagem.setImageResource(imagemPadrao);
         }
 
-        imagem.setImageResource(imagemPadrao);
+        // Reaplica o formato após carregar a imagem.
+        aplicarFormatoRedondo(imagem);
     }
 }

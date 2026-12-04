@@ -1,3 +1,4 @@
+
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.Manifest;
@@ -41,12 +42,19 @@ public class ConexaoActivity extends AppCompatActivity {
             Double peso = app.pesoAtual();
 
             if (app.emSimulacao()) {
-                btnConectar.setText("Simulando: " + (peso == null ? "0 g" : Alimentacao.numero(peso) + " g"));
+                btnConectar.setText("Simulando: " +
+                        (peso == null ? "0 g" : Alimentacao.numero(peso) + " g"));
+
             } else if (status != null && status.startsWith("Conectado")) {
-                String textoPeso = peso == null ? "aguardando..." : Alimentacao.numero(peso) + " g";
+                String textoPeso = peso == null
+                        ? "aguardando..."
+                        : Alimentacao.numero(peso) + " g";
+
                 btnConectar.setText("Conectado (" + textoPeso + ")");
+
             } else if (status != null && status.startsWith("Conectando")) {
                 btnConectar.setText("Conectando...");
+
             } else {
                 btnConectar.setText("Conectar");
             }
@@ -58,14 +66,17 @@ public class ConexaoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_conexao);
 
         app = (BalanceApplication) getApplication();
 
+// MENU
         findViewById(R.id.btnMenu).setOnClickListener(v ->
-                startActivity(new Intent(this, MenuActivity.class))
+                MenuActivity.abrir(this)
         );
 
+        // PERFIL
         findViewById(R.id.btnPerfilConexao).setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class))
         );
@@ -74,6 +85,7 @@ public class ConexaoActivity extends AppCompatActivity {
 
         btnConectar.setOnClickListener(v -> {
             String status = app.statusAtual();
+
             boolean conectadoOuSimulando = app.emSimulacao()
                     || (status != null && status.startsWith("Conectado"));
 
@@ -105,13 +117,18 @@ public class ConexaoActivity extends AppCompatActivity {
                         case 0:
                             escolherDispositivo();
                             break;
+
                         case 1:
                             boolean aceitou = app.solicitarTara();
-                            avisar(aceitou ? "Tara solicitada" : "Conecte a balança primeiro");
+                            avisar(aceitou
+                                    ? "Tara solicitada"
+                                    : "Conecte a balança primeiro");
                             break;
+
                         case 2:
                             mostrarSimulacao();
                             break;
+
                         case 3:
                             app.desconectar();
                             avisar("Balança desconectada");
@@ -135,11 +152,14 @@ public class ConexaoActivity extends AppCompatActivity {
                     new String[]{Manifest.permission.BLUETOOTH_CONNECT},
                     PEDIR_BLUETOOTH
             );
+
             return;
         }
 
         BluetoothManager manager = getSystemService(BluetoothManager.class);
-        BluetoothAdapter adapter = manager == null ? null : manager.getAdapter();
+
+        BluetoothAdapter adapter =
+                manager == null ? null : manager.getAdapter();
 
         if (adapter == null) {
             avisar("Bluetooth indisponível neste celular.");
@@ -158,21 +178,32 @@ public class ConexaoActivity extends AppCompatActivity {
             if (dispositivos.isEmpty()) {
                 new AlertDialog.Builder(this)
                         .setTitle("Nenhuma balança pareada")
-                        .setMessage("Pareie a balança nas configurações Bluetooth do celular ou use o modo de simulação para testar.")
+                        .setMessage(
+                                "Pareie a balança nas configurações Bluetooth " +
+                                        "do celular ou use o modo de simulação para testar."
+                        )
                         .setPositiveButton("Abrir Bluetooth", (d, w) ->
                                 startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
                         )
-                        .setNeutralButton("Simular peso", (d, w) -> mostrarSimulacao())
+                        .setNeutralButton("Simular peso", (d, w) ->
+                                mostrarSimulacao()
+                        )
                         .setNegativeButton("Cancelar", null)
                         .show();
+
                 return;
             }
 
             String[] nomes = new String[dispositivos.size()];
+
             for (int i = 0; i < dispositivos.size(); i++) {
                 BluetoothDevice dispositivo = dispositivos.get(i);
+
                 String nome = dispositivo.getName();
-                nomes[i] = (nome == null ? "Sem nome" : nome) + "\n" + dispositivo.getAddress();
+
+                nomes[i] = (nome == null ? "Sem nome" : nome)
+                        + "\n"
+                        + dispositivo.getAddress();
             }
 
             new AlertDialog.Builder(this)
@@ -193,9 +224,12 @@ public class ConexaoActivity extends AppCompatActivity {
 
     private void mostrarSimulacao() {
         EditText entrada = new EditText(this);
+
         entrada.setHint("Peso em gramas. Exemplo: 150");
+
         entrada.setInputType(
-                InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL
+                InputType.TYPE_CLASS_NUMBER |
+                        InputType.TYPE_NUMBER_FLAG_DECIMAL
         );
 
         AlertDialog dialogo = new AlertDialog.Builder(this)
@@ -214,12 +248,18 @@ public class ConexaoActivity extends AppCompatActivity {
                         .setOnClickListener(v -> {
                             try {
                                 double peso = Double.parseDouble(
-                                        entrada.getText().toString().trim().replace(',', '.')
+                                        entrada.getText().toString()
+                                                .trim()
+                                                .replace(',', '.')
                                 );
+
                                 app.simular(peso);
                                 dialogo.dismiss();
+
                             } catch (IllegalArgumentException erro) {
-                                entrada.setError("Informe um peso maior que zero e até 5000 g");
+                                entrada.setError(
+                                        "Informe um peso maior que zero e até 5000 g"
+                                );
                             }
                         })
         );
@@ -237,12 +277,23 @@ public class ConexaoActivity extends AppCompatActivity {
             String[] permissions,
             int[] grantResults
     ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        super.onRequestPermissionsResult(
+                requestCode,
+                permissions,
+                grantResults
+        );
+
         if (requestCode == PEDIR_BLUETOOTH) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+
                 escolherDispositivo();
+
             } else {
-                avisar("A permissão é necessária para conectar. Você ainda pode usar peso digitado.");
+                avisar(
+                        "A permissão é necessária para conectar. " +
+                                "Você ainda pode usar peso digitado."
+                );
             }
         }
     }
@@ -250,6 +301,7 @@ public class ConexaoActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
         handler.removeCallbacks(atualizar);
         handler.post(atualizar);
     }

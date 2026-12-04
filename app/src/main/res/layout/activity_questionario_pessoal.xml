@@ -52,7 +52,7 @@
             android:paddingStart="20dp"
             android:text="Perder peso"
             android:textAllCaps="false"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="16sp" />
 
         <!-- GANHAR MÚSCULO -->
@@ -69,7 +69,7 @@
             android:paddingStart="20dp"
             android:text="Ganhar Músculo"
             android:textAllCaps="false"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="16sp" />
 
         <!-- MANTER PESO -->
@@ -86,7 +86,7 @@
             android:paddingStart="20dp"
             android:text="Manter Peso"
             android:textAllCaps="false"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="16sp" />
 
         <!-- COMER MAIS SAUDÁVEL -->
@@ -103,7 +103,7 @@
             android:paddingStart="20dp"
             android:text="Comer mais saudável"
             android:textAllCaps="false"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="16sp" />
 
         <!-- BOTÃO CONTINUE -->

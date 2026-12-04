@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <color name="app_background">#121212</color>
+    <color name="app_text_primary">@color/bt_text</color>
+    <color name="app_text_secondary">#BDBDBD</color>
+    <color name="app_text_highlight">#FFFFFF</color>
+    <color name="app_button_green">#598C53</color>
+    <color name="app_button_text">#FFFFFF</color>
+    <color name="social_button_background">#242424</color>
+    <color name="social_button_text">#FFFFFF</color>
+    <color name="social_button_stroke">#555555</color>
+
+    <color name="apple_logo_color">#FFFFFF</color>
+    <color name="app_edit_text">#FFFFFF</color>
+    <color name="bt_background">#171D18</color>
+    <color name="bt_surface">#252D26</color>
+    <color name="bt_text">#F1F5F1</color>
+    <color name="bt_secondary">#B9C5BB</color>
+    <color name="bt_border">#414E43</color>
+    <color name="bt_soft">#303F33</color>
+    <color name="bt_green_text">#A4D3AB</color>
+    <color name="bt_track">#414E43</color>
+    <color name="bt_error">#FF8585</color>
+    <color name="bt_primary">#57905C</color>
+    <color name="bt_on_primary">#FFFFFF</color>
+    <color name="bt_input">#303F33</color>
+    <color name="bt_social">#303A32</color>
+    <color name="fundo_aplicativo">@color/bt_background</color>
+    <color name="texto_titulo">@color/bt_text</color>
+    <color name="texto_subtitulo_e_termos">@color/bt_secondary</color>
+    <color name="texto_destaque_verde">@color/bt_green_text</color>
+    <color name="fundo_campo_texto">@color/bt_input</color>
+    <color name="borda_campo_texto">@color/bt_border</color>
+    <color name="fundo_botao_google">@color/bt_social</color>
+    <color name="texto_botao_google">@color/bt_text</color>
+    <color name="historico_card">@color/bt_surface</color>
+    <color name="historico_card_borda">@color/bt_border</color>
+    <color name="historico_barra_fundo">@color/bt_track</color>
+</resources>

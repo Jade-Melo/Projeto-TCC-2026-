@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="55dp"
+    android:minHeight="65dp"
     android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="10dp">
 
     <TextView
         android:id="@+id/txtNomeAlimento"
@@ -13,18 +16,22 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:gravity="center_vertical"
-        android:textColor="#111111"
-        android:textSize="18sp" />
+        android:paddingStart="5dp"
+        android:paddingEnd="8dp"
+        android:textColor="@color/bt_text"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/btnAdicionarAlimento"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
         android:background="@drawable/plus_outline"
         android:gravity="center"
         android:text="+"
-        android:textColor="#588C53"
-        android:textSize="31sp"
+        android:textColor="@color/bt_green_text"
+        android:textSize="30sp"
+        android:textStyle="bold"
         android:clickable="true"
         android:focusable="true" />
 

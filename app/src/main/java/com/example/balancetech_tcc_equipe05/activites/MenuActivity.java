@@ -1,18 +1,17 @@
-
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Bundle;
-import android.view.Gravity;
-import android.view.Window;
-import android.view.WindowManager;
+import android.view.View;
+import android.view.LayoutInflater;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 
 import com.example.balancetech_tcc_equipe05.R;
 import com.example.balancetech_tcc_equipe05.activites.classes.AppDatabase;
@@ -23,180 +22,499 @@ import java.util.concurrent.Executors;
 
 public class MenuActivity extends AppCompatActivity {
 
-    private LinearLayout menuHome;
-    private LinearLayout menuBalanca;
-    private LinearLayout menuRefeicoes;
-    private LinearLayout menuPerfil;
-    private LinearLayout btnSobreNos;
-    private LinearLayout menuEvolucao;
-    private LinearLayout menuHistorico;
-    private LinearLayout menuMontePrato;
+    public static final String EXTRA_TELA_ATUAL = "tela_atual";
 
-    private ImageView imgUsuario;
-    private TextView txtNomeUsuario;
+    private static final String TAG_MENU = "menu_lateral_balance";
 
-    private final ExecutorService executorService =
-            Executors.newSingleThreadExecutor();
+    private static final int COR_VERDE =
+            Color.rgb(87, 144, 92);
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    private static final int COR_VERMELHA =
+            Color.rgb(217, 67, 67);
 
-        setContentView(R.layout.activity_menu);
+    public static void abrir(AppCompatActivity activity) {
 
-        // CONFIGURAÇÃO DA JANELA
-        Window window = getWindow();
+        if (activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
 
-        window.setBackgroundDrawable(
-                new ColorDrawable(Color.TRANSPARENT)
+        FrameLayout conteudo =
+                activity.findViewById(android.R.id.content);
+
+        if (conteudo == null) {
+            return;
+        }
+
+        // Impede a abertura duplicada.
+
+        if (conteudo.findViewWithTag(TAG_MENU) != null) {
+            return;
+        }
+
+        View menu = LayoutInflater.from(activity)
+                .inflate(R.layout.activity_menu, conteudo, false);
+
+        menu.setTag(TAG_MENU);
+        menu.setBackgroundColor(Color.TRANSPARENT);
+        menu.setClickable(true);
+
+        View painelMenu =
+                menu.findViewById(R.id.painelMenu);
+
+        View menuFora =
+                menu.findViewById(R.id.menuFora);
+
+        // Escurecimento de 33%.
+
+        menuFora.setBackgroundColor(
+                Color.argb(85, 0, 0, 0)
         );
 
-        window.addFlags(
-                WindowManager.LayoutParams.FLAG_DIM_BEHIND
+        menuFora.setAlpha(0f);
+
+        painelMenu.setVisibility(View.INVISIBLE);
+        painelMenu.setClickable(true);
+
+        FrameLayout.LayoutParams parametros =
+                new FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.MATCH_PARENT
+                );
+
+        conteudo.addView(menu, parametros);
+
+        menu.setElevation(
+                24 * activity.getResources()
+                        .getDisplayMetrics().density
         );
 
-        WindowManager.LayoutParams params = window.getAttributes();
+        menu.bringToFront();
 
-        params.dimAmount = 0.33f;
+        final boolean[] fechando = {false};
 
-        params.width = WindowManager.LayoutParams.MATCH_PARENT;
-        params.height = WindowManager.LayoutParams.MATCH_PARENT;
-        params.gravity = Gravity.START | Gravity.TOP;
+        final OnBackPressedCallback[] callbackVoltar =
+                new OnBackPressedCallback[1];
 
-        window.setAttributes(params);
+        // REMOVER MENU
+
+        Runnable removerMenu = () -> {
+
+            painelMenu.animate().cancel();
+            menuFora.animate().cancel();
+
+            if (callbackVoltar[0] != null) {
+                callbackVoltar[0].remove();
+            }
+
+            if (menu.getParent() == conteudo) {
+                conteudo.removeView(menu);
+            }
+        };
+
+        // FECHAR COM ANIMAÇÃO
+
+        Runnable fecharMenu = () -> {
+
+            if (fechando[0]) {
+                return;
+            }
+
+            fechando[0] = true;
+
+            painelMenu.animate().cancel();
+            menuFora.animate().cancel();
+
+            menuFora.animate()
+                    .alpha(0f)
+                    .setDuration(200)
+                    .start();
+
+            painelMenu.animate()
+                    .translationX(
+                            -painelMenu.getWidth()
+                                    - painelMenu.getLeft()
+                    )
+                    .setDuration(200)
+                    .withEndAction(removerMenu)
+                    .start();
+        };
+
+        menuFora.setOnClickListener(v ->
+                fecharMenu.run()
+        );
+
+        // BOTÃO VOLTAR
+
+        callbackVoltar[0] =
+                new OnBackPressedCallback(true) {
+
+                    @Override
+                    public void handleOnBackPressed() {
+                        fecharMenu.run();
+                    }
+                };
+
+        activity.getOnBackPressedDispatcher()
+                .addCallback(activity, callbackVoltar[0]);
 
         // FOTO E NOME DO USUÁRIO
-        imgUsuario = findViewById(R.id.imgUsuario);
-        txtNomeUsuario = findViewById(R.id.txtNomeUsuario);
 
-        FotoPerfil.aplicarFormatoRedondo(imgUsuario);
+        ImageView imgUsuario =
+                menu.findViewById(R.id.imgUsuario);
 
-        carregarFotoUsuario();
-        carregarNomeUsuario();
+        TextView txtNomeUsuario =
+                menu.findViewById(R.id.txtNomeUsuario);
 
-        // Clicar na foto ou no nome abre o perfil.
+        carregarUsuario(
+                activity,
+                menu,
+                imgUsuario,
+                txtNomeUsuario
+        );
+
         imgUsuario.setOnClickListener(v ->
-                abrirTela(PerfilActivity.class));
+                navegar(
+                        activity,
+                        PerfilActivity.class,
+                        removerMenu
+                )
+        );
 
         txtNomeUsuario.setOnClickListener(v ->
-                abrirTela(PerfilActivity.class));
+                navegar(
+                        activity,
+                        PerfilActivity.class,
+                        removerMenu
+                )
+        );
 
-        // FECHAR AO CLICAR FORA DO MENU
-        findViewById(R.id.menuFora).setOnClickListener(v -> finish());
+        // CONECTAR BALANÇA
 
-        // HOME
-        menuHome = findViewById(R.id.menuHome);
-        menuHome.setOnClickListener(v -> abrirTela(HomeActivity.class));
+        configurarItem(
+                activity,
+                menu,
+                R.id.menuBalanca,
+                ConexaoActivity.class,
+                removerMenu
+        );
 
-        // BALANÇA
-        menuBalanca = findViewById(R.id.menuBalanca);
-        menuBalanca.setOnClickListener(v -> abrirTela(ConexaoActivity.class));
+        // MINHAS REFEIÇÕES
 
-        // REFEIÇÕES
-        menuRefeicoes = findViewById(R.id.menuRefeicoes);
-        menuRefeicoes.setOnClickListener(v ->
-                abrirTela(RefeicoesActivity.class));
-
-        // PERFIL
-        menuPerfil = findViewById(R.id.menuPerfil);
-        menuPerfil.setOnClickListener(v ->
-                abrirTela(PerfilActivity.class));
+        configurarItem(
+                activity,
+                menu,
+                R.id.menuRefeicoes,
+                RefeicoesActivity.class,
+                removerMenu
+        );
 
         // SOBRE NÓS
-        btnSobreNos = findViewById(R.id.btnSobreNos);
-        btnSobreNos.setOnClickListener(v ->
-                abrirTela(SobreNosActivity.class));
 
-        // EVOLUÇÃO
-        menuEvolucao = findViewById(R.id.menuEvolucao);
-        menuEvolucao.setOnClickListener(v ->
-                abrirTela(EvolucaoActivity.class));
+        configurarItem(
+                activity,
+                menu,
+                R.id.btnSobreNos,
+                SobreNosActivity.class,
+                removerMenu
+        );
 
-        // HISTÓRICO
-        menuHistorico = findViewById(R.id.menuHistorico);
-        menuHistorico.setOnClickListener(v ->
-                abrirTela(HistoricoActivity.class));
+        // CONFIGURAÇÕES
 
-        // MONTE SEU PRATO
-        menuMontePrato = findViewById(R.id.menuMontePrato);
-        menuMontePrato.setOnClickListener(v ->
-                abrirTela(MontePratoActivity.class));
+        menu.findViewById(R.id.menuConfiguracoes)
+                .setOnClickListener(v -> {
+
+                    removerMenu.run();
+
+                    mostrarConfiguracoes(activity);
+                });
+
+        // AJUDA E SUPORTE
+
+        menu.findViewById(R.id.menuAjuda)
+                .setOnClickListener(v -> {
+
+                    removerMenu.run();
+
+                    mostrarAjuda(activity);
+                });
+
+        // SAIR DA CONTA
+
+        menu.findViewById(R.id.menuSair)
+                .setOnClickListener(v -> {
+
+                    removerMenu.run();
+
+                    confirmarSaida(activity);
+                });
+
+        // ANIMAÇÃO DE ABERTURA
+
+        painelMenu.post(() -> {
+
+            if (fechando[0]
+                    || menu.getParent() != conteudo) {
+                return;
+            }
+
+            painelMenu.setTranslationX(
+                    -painelMenu.getWidth()
+                            - painelMenu.getLeft()
+            );
+
+            painelMenu.setVisibility(View.VISIBLE);
+
+            painelMenu.animate()
+                    .translationX(0f)
+                    .setDuration(250)
+                    .setInterpolator(
+                            new DecelerateInterpolator()
+                    )
+                    .start();
+
+            menuFora.animate()
+                    .alpha(1f)
+                    .setDuration(250)
+                    .start();
+        });
     }
 
-    // CARREGAR FOTO DO USUÁRIO
-    private void carregarFotoUsuario() {
+    // SELECIONAR ITEM ATUAL
+
+    private static void configurarItem(
+            AppCompatActivity activity,
+            View menu,
+            int id,
+            Class<?> destino,
+            Runnable removerMenu
+    ) {
+
+        View item = menu.findViewById(id);
+
+        if (item == null) {
+            return;
+        }
+
+        boolean selecionado =
+                activity.getClass().equals(destino);
+
+        if (selecionado) {
+
+            item.setBackgroundResource(
+                    R.drawable.menu_item_background_selected
+            );
+
+            item.setSelected(true);
+            item.setEnabled(false);
+            item.setClickable(false);
+
+        } else {
+
+            item.setBackgroundResource(
+                    R.drawable.menu_item_background
+            );
+
+            item.setEnabled(true);
+
+            item.setOnClickListener(v ->
+                    navegar(
+                            activity,
+                            destino,
+                            removerMenu
+                    )
+            );
+        }
+    }
+
+    // NAVEGAÇÃO SEM ANIMAÇÃO
+
+    private static void navegar(
+            AppCompatActivity activity,
+            Class<?> destino,
+            Runnable removerMenu
+    ) {
+
+        removerMenu.run();
+
+        if (activity.getClass().equals(destino)) {
+            return;
+        }
+
+        Intent intent = new Intent(activity, destino);
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+        );
+
+        activity.startActivity(intent);
+        activity.overridePendingTransition(0, 0);
+    }
+
+    // CONFIGURAÇÕES
+
+    private static void mostrarConfiguracoes(AppCompatActivity activity) {
+        AparenciaApp.mostrarConfiguracoes(activity);
+    }
+
+    // AJUDA E SUPORTE
+
+    private static void mostrarAjuda(
+            AppCompatActivity activity
+    ) {
+
+        AlertDialog dialog =
+                new AlertDialog.Builder(activity)
+                        .setTitle("Ajuda e suporte")
+                        .setMessage(
+                                "Como conectar a balança?\n" +
+                                        "Ative o Bluetooth e acesse a opção " +
+                                        "Conectar balança.\n\n" +
+
+                                        "Como registrar uma refeição?\n" +
+                                        "Clique no botão + da barra inferior " +
+                                        "e monte seu prato.\n\n" +
+
+                                        "Como consultar minhas refeições?\n" +
+                                        "Acesse Minhas refeições no menu lateral."
+                        )
+                        .setPositiveButton("Entendi", null)
+                        .create();
+
+        dialog.setOnShowListener(d ->
+
+                dialog.getButton(
+                        AlertDialog.BUTTON_POSITIVE
+                ).setTextColor(COR_VERDE)
+        );
+
+        dialog.show();
+    }
+
+    // CONFIRMAR SAÍDA DA CONTA
+
+    private static void confirmarSaida(
+            AppCompatActivity activity
+    ) {
+
+        AlertDialog dialog =
+                new AlertDialog.Builder(activity)
+                        .setTitle("Sair da conta")
+                        .setMessage(
+                                "Deseja realmente sair da sua conta?"
+                        )
+                        .setNegativeButton("Cancelar", null)
+                        .setPositiveButton("Sair", (d, escolha) -> {
+
+                            SessaoUsuario.encerrar();
+
+                            Intent intent = new Intent(
+                                    activity,
+                                    LoginActivity.class
+                            );
+
+                            intent.setFlags(
+                                    Intent.FLAG_ACTIVITY_NEW_TASK
+                                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            );
+
+                            activity.startActivity(intent);
+
+                            activity.finish();
+
+                            activity.overridePendingTransition(0, 0);
+                        })
+                        .create();
+
+        dialog.setOnShowListener(d -> {
+
+            dialog.getButton(
+                    AlertDialog.BUTTON_NEGATIVE
+            ).setTextColor(COR_VERDE);
+
+            dialog.getButton(
+                    AlertDialog.BUTTON_POSITIVE
+            ).setTextColor(COR_VERMELHA);
+        });
+
+        dialog.show();
+    }
+
+    // CARREGAR FOTO E NOME DO USUÁRIO
+
+    private static void carregarUsuario(
+            AppCompatActivity activity,
+            View menu,
+            ImageView imgUsuario,
+            TextView txtNomeUsuario
+    ) {
 
         int usuarioId = SessaoUsuario.atual();
 
+        FotoPerfil.aplicarFormatoRedondo(imgUsuario);
+
+        txtNomeUsuario.setText("Usuário");
+
         if (usuarioId <= 0) {
-            imgUsuario.setImageResource(R.drawable.ic_perfil_grande);
+
+            imgUsuario.setImageResource(
+                    R.drawable.ic_perfil_grande
+            );
+
             return;
         }
 
         FotoPerfil.carregar(
-                this,
+                activity,
                 usuarioId,
                 imgUsuario,
                 R.drawable.ic_perfil_grande
         );
-    }
 
-    // CARREGAR NOME DO USUÁRIO
-    private void carregarNomeUsuario() {
+        ExecutorService executor =
+                Executors.newSingleThreadExecutor();
 
-        int usuarioId = SessaoUsuario.atual();
+        executor.execute(() -> {
 
-        if (usuarioId <= 0) {
-            txtNomeUsuario.setText("Usuário");
-            return;
-        }
+            try {
 
-        txtNomeUsuario.setText("Carregando...");
+                Usuario usuario = AppDatabase
+                        .getDatabase(
+                                activity.getApplicationContext()
+                        )
+                        .usuarioDao()
+                        .buscarPorId(usuarioId);
 
-        executorService.execute(() -> {
+                activity.runOnUiThread(() -> {
 
-            Usuario usuario = AppDatabase
-                    .getDatabase(getApplicationContext())
-                    .usuarioDao()
-                    .buscarPorId(usuarioId);
+                    if (activity.isFinishing()
+                            || activity.isDestroyed()
+                            || menu.getParent() == null
+                            || SessaoUsuario.atual() != usuarioId) {
+                        return;
+                    }
 
-            runOnUiThread(() -> {
+                    if (usuario != null
+                            && usuario.getNome() != null
+                            && !usuario.getNome().trim().isEmpty()) {
 
-                if (isFinishing() || isDestroyed()) {
-                    return;
-                }
+                        txtNomeUsuario.setText(
+                                usuario.getNome()
+                        );
+                    }
+                });
 
-                if (SessaoUsuario.atual() != usuarioId) {
-                    return;
-                }
+            } catch (Exception erro) {
 
-                if (usuario != null
-                        && usuario.getNome() != null
-                        && !usuario.getNome().trim().isEmpty()) {
+                android.util.Log.e(
+                        "BalanceTech",
+                        "Erro ao carregar usuário",
+                        erro
+                );
 
-                    txtNomeUsuario.setText(usuario.getNome());
+            } finally {
 
-                } else {
-
-                    txtNomeUsuario.setText("Usuário");
-                }
-            });
+                executor.shutdown();
+            }
         });
-    }
-
-    // NAVEGAÇÃO
-    private void abrirTela(Class<?> destino) {
-
-        Intent intent = new Intent(MenuActivity.this, destino);
-
-        startActivity(intent);
-
-        finish();
-    }
-
-    @Override
-    protected void onDestroy() {
-        executorService.shutdown();
-        super.onDestroy();
     }
 }

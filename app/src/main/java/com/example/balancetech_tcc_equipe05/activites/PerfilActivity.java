@@ -1,4 +1,3 @@
-
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.app.AlertDialog;
@@ -43,11 +42,11 @@ import java.text.NumberFormat;
 public class PerfilActivity extends AppCompatActivity {
 
     private static final int VERDE = 0xFF57905C;
-    private static final int FUNDO = 0xFFFAFAF9;
-    private static final int BRANCO = 0xFFFFFFFF;
-    private static final int TEXTO = 0xFF171717;
-    private static final int TEXTO_SECUNDARIO = 0xFF666666;
-    private static final int BORDA = 0xFFE1E8E1;
+    private int FUNDO;
+    private int BRANCO;
+    private int TEXTO;
+    private int TEXTO_SECUNDARIO;
+    private int BORDA;
 
     private ImageButton btnMenu;
     private ImageButton btnPerfil;
@@ -63,7 +62,14 @@ public class PerfilActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        BRANCO = getColor(R.color.bt_surface);
+        FUNDO = getColor(R.color.bt_background);
+        TEXTO = getColor(R.color.bt_text);
+        TEXTO_SECUNDARIO = getColor(R.color.bt_secondary);
+        BORDA = getColor(R.color.bt_border);
+
         setContentView(R.layout.activity_perfil);
+        NavegacaoInferior.aplicar(this);
 
         repositorio = new NutricaoRepositorio(this);
 
@@ -128,15 +134,9 @@ public class PerfilActivity extends AppCompatActivity {
         findViewById(R.id.btnEditarPerfil)
                 .setOnClickListener(v -> abrirEdicao());
 
-        btnMenu = findViewById(R.id.btnMenu);
-
-        btnMenu.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    PerfilActivity.this,
-                    MenuActivity.class
-            );
-            startActivity(intent);
-        });
+        findViewById(R.id.btnMenu).setOnClickListener(v ->
+                MenuActivity.abrir(this)
+        );
 
         btnPerfil = findViewById(R.id.btnPerfil);
 
@@ -164,22 +164,22 @@ public class PerfilActivity extends AppCompatActivity {
         btnSairConta = findViewById(R.id.btnSairConta);
 
         btnSairConta.setOnClickListener(v -> {
+
+            SessaoUsuario.encerrar();
+
             Intent intent = new Intent(
                     PerfilActivity.this,
-                    CadastroActivity.class
+                    BemVindoActivity.class
             );
 
-            intent.addFlags(
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP |
-                            Intent.FLAG_ACTIVITY_NEW_TASK |
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK |
                             Intent.FLAG_ACTIVITY_CLEAR_TASK
             );
 
             startActivity(intent);
             finish();
         });
-
-        carregarFotoPerfil();
     }
 
     private void abrirGaleria() {
@@ -720,7 +720,7 @@ public class PerfilActivity extends AppCompatActivity {
         campo.setHint(titulo);
         campo.setTextSize(14);
         campo.setTextColor(TEXTO);
-        campo.setHintTextColor(0xFF999999);
+        campo.setHintTextColor(getColor(R.color.bt_secondary));
         campo.setInputType(tipo);
         campo.setPadding(dp(14), 0, dp(14), 0);
         campo.setBackground(fundoCampo());
@@ -820,10 +820,10 @@ public class PerfilActivity extends AppCompatActivity {
         cabecalho.setPadding(dp(22), dp(20), dp(22), dp(20));
         cabecalho.setBackgroundColor(VERDE);
 
-        TextView textoTitulo = texto(titulo, 20, BRANCO);
+        TextView textoTitulo = texto(titulo, 20, 0xFFFFFFFF);
         textoTitulo.setTypeface(null, android.graphics.Typeface.BOLD);
 
-        TextView textoSubtitulo = texto(subtitulo, 12, BRANCO);
+        TextView textoSubtitulo = texto(subtitulo, 12, 0xFFFFFFFF);
         textoSubtitulo.setAlpha(0.9f);
 
         LinearLayout.LayoutParams subtituloParams =
@@ -872,7 +872,7 @@ public class PerfilActivity extends AppCompatActivity {
 
         if (principal) {
             fundoBotao.setColor(VERDE);
-            botao.setTextColor(BRANCO);
+            botao.setTextColor(0xFFFFFFFF);
         } else {
             fundoBotao.setColor(BRANCO);
             fundoBotao.setStroke(dp(1), BORDA);
@@ -976,7 +976,7 @@ public class PerfilActivity extends AppCompatActivity {
             super(context);
 
             setScaleType(ScaleType.MATRIX);
-            setBackgroundColor(0xFFE8EEE8);
+            setBackgroundColor(getContext().getColor(R.color.bt_soft));
             setClickable(true);
 
             setOutlineProvider(new ViewOutlineProvider() {

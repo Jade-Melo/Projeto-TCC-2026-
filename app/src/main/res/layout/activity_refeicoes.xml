@@ -4,7 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
             android:text="Refeições"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -101,7 +101,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Café da manhã"
-                        android:textColor="#000000"
+                        android:textColor="@color/bt_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -110,7 +110,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0 kcal"
-                        android:textColor="#757575"
+                        android:textColor="@color/bt_secondary"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -130,7 +130,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0" />
+                android:background="@color/bt_border" />
 
             <!-- ALMOÇO -->
 
@@ -159,7 +159,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Almoço"
-                        android:textColor="#000000"
+                        android:textColor="@color/bt_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -168,7 +168,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0 kcal"
-                        android:textColor="#757575"
+                        android:textColor="@color/bt_secondary"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -188,7 +188,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0" />
+                android:background="@color/bt_border" />
 
             <!-- LANCHE -->
 
@@ -217,7 +217,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Lanche"
-                        android:textColor="#000000"
+                        android:textColor="@color/bt_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -226,7 +226,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0 kcal"
-                        android:textColor="#757575"
+                        android:textColor="@color/bt_secondary"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -246,7 +246,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E0E0E0" />
+                android:background="@color/bt_border" />
 
             <!-- JANTAR -->
 
@@ -275,7 +275,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Jantar"
-                        android:textColor="#000000"
+                        android:textColor="@color/bt_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -284,7 +284,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0 kcal"
-                        android:textColor="#757575"
+                        android:textColor="@color/bt_secondary"
                         android:textSize="14sp" />
 
                 </LinearLayout>
@@ -312,7 +312,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Total desta sessão"
-            android:textColor="#000000"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -323,7 +323,7 @@
             android:layout_marginTop="3dp"
             android:layout_marginBottom="16dp"
             android:text="0 kcal"
-            android:textColor="#333333"
+            android:textColor="@color/bt_text"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -352,7 +352,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Carboidratos"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp" />
 
                 <TextView
@@ -360,7 +360,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 g"
-                    android:textColor="#000000"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -381,7 +381,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Proteína"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp" />
 
                 <TextView
@@ -389,7 +389,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 g"
-                    android:textColor="#000000"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -410,7 +410,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Gordura"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp" />
 
                 <TextView
@@ -418,7 +418,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0 g"
-                    android:textColor="#000000"
+                    android:textColor="@color/bt_text"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
