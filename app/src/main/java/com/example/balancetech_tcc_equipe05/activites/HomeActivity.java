@@ -160,12 +160,20 @@ public class HomeActivity extends AppCompatActivity {
                 abrirEvolucao("gorduras")
         );
 
+
+        // =========================
         // CARD JEJUM
 
         cardJejum = findViewById(R.id.cardJejum);
 
         cardJejum.setOnClickListener(v -> {
-            // Conteúdo será conectado posteriormente.
+
+            Intent intent = new Intent
+                    (HomeActivity.this,ArtigoJejumActivity.class
+
+                    );
+
+            startActivity(intent);
         });
 
         // CARD MASSA MAGRA
@@ -174,7 +182,8 @@ public class HomeActivity extends AppCompatActivity {
                 findViewById(R.id.cardMassaMagra);
 
         cardMassaMagra.setOnClickListener(v -> {
-            // Conteúdo será conectado posteriormente.
+            Intent intent = new Intent(HomeActivity.this, ArtigoMassaMagraActivity.class);
+            startActivity(intent);
         });
     }
 
