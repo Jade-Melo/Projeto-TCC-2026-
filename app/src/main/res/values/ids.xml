@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="menuMontePrato" type="id" />
+    <item name="menuHome" type="id" />
+    <item name="menuHistorico" type="id" />
+    <item name="menuEvolucao" type="id" />
+    <item name="menuPerfil" type="id" />
+</resources>

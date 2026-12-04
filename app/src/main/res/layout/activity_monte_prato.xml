@@ -5,19 +5,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:paddingStart="18dp"
     android:paddingEnd="18dp">
 
-    <!-- ========================= -->
     <!-- CABEÇALHO -->
-    <!-- ========================= -->
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="80dp">
-
-        <!-- MENU -->
 
         <ImageButton
             android:id="@+id/btnMenu"
@@ -32,18 +28,14 @@
             android:clickable="true"
             android:focusable="true" />
 
-        <!-- TÍTULO -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="Monte seu prato"
-            android:textColor="#111111"
+            android:textColor="@color/bt_text"
             android:textSize="23sp"
             android:textStyle="bold" />
-
-        <!-- PERFIL -->
 
         <ImageButton
             android:id="@+id/btnPerfilMontePrato"
@@ -60,71 +52,75 @@
 
     </RelativeLayout>
 
-
-    <!-- ========================= -->
     <!-- PESQUISA -->
-    <!-- ========================= -->
 
     <EditText
         android:id="@+id/edtPesquisa"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
         android:background="@drawable/search_background"
+        android:backgroundTint="@color/bt_soft"
         android:hint="Buscar alimento"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:singleLine="true"
-        android:textColor="#111111"
-        android:textColorHint="#444444"
-        android:textSize="17sp"
+        android:textColor="@color/bt_text"
+        android:textColorHint="@color/bt_secondary"
+        android:textSize="16sp"
         android:inputType="text" />
 
+    <!-- RESUMO DO PRATO -->
 
     <TextView
         android:id="@+id/txtPratoAtual"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:layout_marginBottom="10dp"
+        android:background="@drawable/search_background"
+        android:backgroundTint="@color/bt_soft"
+        android:padding="12dp"
         android:accessibilityLiveRegion="polite"
-        android:textColor="#23652B"
-        android:textSize="15sp" />
+        android:textColor="@color/bt_green_text"
+        android:textSize="15sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/txtSemAlimentos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:padding="15dp"
+        android:gravity="center"
         android:text="Nenhum alimento encontrado"
-        android:textColor="#444444"
+        android:textColor="@color/bt_secondary"
+        android:textSize="15sp"
         android:visibility="gone" />
 
-
-    <!-- ========================= -->
-    <!-- LISTA -->
-    <!-- ========================= -->
+    <!-- LISTA DE ALIMENTOS -->
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:scrollbars="none">
+        android:layout_marginTop="4dp"
+        android:scrollbars="none"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:id="@+id/listaAlimentos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical"
+            android:paddingBottom="10dp" />
 
     </ScrollView>
 
-
-    <!-- ========================= -->
     <!-- BOTÕES INFERIORES -->
-    <!-- ========================= -->
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="76dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -132,12 +128,14 @@
             android:id="@+id/btnTare"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="45dp"
+            android:layout_height="48dp"
             android:background="@drawable/button_tare"
+            android:backgroundTint="@color/bt_soft"
             android:gravity="center"
             android:text="Tare balança"
-            android:textColor="#000000"
-            android:textSize="16sp"
+            android:textColor="@color/bt_green_text"
+            android:textStyle="bold"
+            android:textSize="15sp"
             android:clickable="true"
             android:focusable="true" />
 
@@ -145,17 +143,20 @@
             android:layout_width="12dp"
             android:layout_height="1dp" />
 
-        <Button
+
+        <TextView
             android:id="@+id/btnPronto"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="45dp"
+            android:layout_height="48dp"
             android:background="@drawable/button_pronto"
+            android:backgroundTint="@null"
             android:gravity="center"
-            android:backgroundTint="@color/fundo_botao_principal"
             android:text="Pronto"
-            android:textColor="#23652B"
-            android:textSize="17sp"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:elevation="3dp"
             android:clickable="true"
             android:focusable="true" />
 

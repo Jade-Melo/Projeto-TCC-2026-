@@ -1,10 +1,14 @@
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -25,6 +29,14 @@ public class MontePratoActivity extends AppCompatActivity {
     private static final String ESTADO_ID = "alimentacao.id";
     private static final String ESTADO_HORARIO = "alimentacao.horario";
 
+    private static final int VERDE = Color.rgb(87, 144, 92);
+    private static final int VERDE_ESCURO = Color.rgb(53, 107, 67);
+    private int VERDE_CLARO;
+    private int PRETO;
+    private int CINZA;
+    private int CINZA_BORDA;
+    private int BRANCO;
+
     private final ArrayList<Bundle> porcoes = new ArrayList<>();
     private final View[] linhas = new View[Alimentacao.CATALOGO.length];
 
@@ -41,10 +53,16 @@ public class MontePratoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        BRANCO = getColor(R.color.bt_surface);
+        PRETO = getColor(R.color.bt_text);
+        CINZA = getColor(R.color.bt_secondary);
+        CINZA_BORDA = getColor(R.color.bt_border);
+        VERDE_CLARO = getColor(R.color.bt_soft);
+
         setContentView(R.layout.activity_monte_prato);
 
         findViewById(R.id.btnMenu).setOnClickListener(v ->
-                startActivity(new Intent(this, MenuActivity.class))
+                MenuActivity.abrir(this)
         );
 
         findViewById(R.id.btnPerfilMontePrato).setOnClickListener(v ->
@@ -87,7 +105,26 @@ public class MontePratoActivity extends AppCompatActivity {
             botao.setContentDescription("Adicionar " + alimento.nome);
             botao.setOnClickListener(v -> pedirPeso(alimento));
 
-            lista.addView(linha);
+            // Cartões brancos com bordas cinza-claro
+            linha.setBackground(criarFundo(
+                    BRANCO,
+                    CINZA_BORDA,
+                    13,
+                    1
+            ));
+
+            linha.setPadding(dp(12), dp(7), dp(10), dp(7));
+
+            LinearLayout.LayoutParams parametros =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                    );
+
+            parametros.setMargins(0, dp(5), 0, dp(5));
+
+            lista.addView(linha, parametros);
+
             linhas[i] = linha;
         }
 
@@ -167,37 +204,49 @@ public class MontePratoActivity extends AppCompatActivity {
                 : "Balança indisponível. Você pode digitar o peso.");
     }
 
+    // ---------------------------------------------------------
+    // ADICIONAR ALIMENTO E INFORMAR PESO
+    // ---------------------------------------------------------
+
     private void pedirPeso(Alimentacao.Alimento alimento) {
         if (confirmando) return;
 
         BalanceApplication app = (BalanceApplication) getApplication();
 
         EditText peso = new EditText(this);
-        peso.setHint("Peso em gramas");
+        peso.setHint("Ex.: 150");
         peso.setSingleLine();
+        peso.setTextSize(17);
+        peso.setTextColor(PRETO);
+        peso.setHintTextColor(CINZA);
+        peso.setPadding(dp(12), dp(12), dp(12), dp(12));
+        peso.setBackground(criarFundo(VERDE_CLARO, VERDE, 10, 1));
+        peso.setBackgroundTintList(null);
         peso.setInputType(
                 InputType.TYPE_CLASS_NUMBER
                         | InputType.TYPE_NUMBER_FLAG_DECIMAL
         );
 
-        LinearLayout campos = new LinearLayout(this);
-        campos.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout campos = criarConteudoDialogo();
 
-        int margem = Math.round(
-                20 * getResources().getDisplayMetrics().density
+        adicionarTitulo(campos, alimento.nome);
+
+        adicionarTexto(
+                campos,
+                app.emSimulacao()
+                        ? "SIMULAÇÃO: digite o peso para testar o registro."
+                        : "Digite o peso ou use uma leitura estável da balança.",
+                CINZA,
+                14,
+                false
         );
 
-        campos.setPadding(margem, 0, margem, 0);
+        adicionarTexto(campos, "Peso em gramas", getColor(R.color.bt_green_text), 14, true);
 
-        TextView instrucao = new TextView(this);
-        instrucao.setText(app.emSimulacao()
-                ? "SIMULAÇÃO: digite o peso para testar o registro."
-                : "Digite o peso ou use uma leitura estável da balança.");
-
-        campos.addView(instrucao);
         campos.addView(peso);
 
-        TextView previa = new TextView(this);
+        TextView previa = criarTexto("", getColor(R.color.bt_green_text), 14, true);
+        previa.setPadding(0, dp(12), 0, dp(4));
         campos.addView(previa);
 
         peso.addTextChangedListener(new TextWatcher() {
@@ -218,6 +267,7 @@ public class MontePratoActivity extends AppCompatActivity {
                 }
 
                 Alimentacao.Totais totais = new Alimentacao.Totais();
+
                 totais.somar(Collections.singletonList(
                         alimento.porcao(gramas, false)
                 ));
@@ -235,7 +285,6 @@ public class MontePratoActivity extends AppCompatActivity {
         });
 
         AlertDialog dialogo = new AlertDialog.Builder(this)
-                .setTitle(alimento.nome)
                 .setView(campos)
                 .setNegativeButton("Cancelar", null)
                 .setNeutralButton("Usar balança", null)
@@ -243,6 +292,7 @@ public class MontePratoActivity extends AppCompatActivity {
                 .create();
 
         dialogo.setOnShowListener(ignorado -> {
+
             dialogo.getButton(AlertDialog.BUTTON_POSITIVE)
                     .setOnClickListener(v -> {
                         double gramas = lerGramas(peso.getText());
@@ -260,13 +310,13 @@ public class MontePratoActivity extends AppCompatActivity {
 
             dialogo.getButton(AlertDialog.BUTTON_NEUTRAL)
                     .setOnClickListener(v -> {
+
                         if (app.emSimulacao()) {
                             double gramas = lerGramas(peso.getText());
 
                             if (!Alimentacao.positivo(gramas) || gramas > 5000) {
                                 peso.setError(
-                                        "Simulação: informe um peso " +
-                                                "maior que zero e até 5000 g"
+                                        "Simulação: informe um peso maior que zero e até 5000 g"
                                 );
                                 return;
                             }
@@ -282,8 +332,7 @@ public class MontePratoActivity extends AppCompatActivity {
                         if (gramas == null
                                 || !Alimentacao.positivo(gramas)) {
                             peso.setError(
-                                    "Sem peso estável. Confira a conexão " +
-                                            "ou digite o peso."
+                                    "Sem peso estável. Confira a conexão ou digite o peso."
                             );
                             return;
                         }
@@ -294,6 +343,7 @@ public class MontePratoActivity extends AppCompatActivity {
         });
 
         dialogo.show();
+        estilizarDialogo(dialogo);
     }
 
     private double lerGramas(CharSequence texto) {
@@ -331,6 +381,10 @@ public class MontePratoActivity extends AppCompatActivity {
         ));
     }
 
+    // ---------------------------------------------------------
+    // RESUMO DO PRATO
+    // ---------------------------------------------------------
+
     private void revisarPrato() {
         if (confirmando) return;
 
@@ -340,6 +394,7 @@ public class MontePratoActivity extends AppCompatActivity {
         }
 
         Alimentacao.Totais totais = new Alimentacao.Totais();
+
         totais.somar(porcoes);
 
         StringBuilder resumo = new StringBuilder();
@@ -361,11 +416,11 @@ public class MontePratoActivity extends AppCompatActivity {
         String refeicao =
                 getIntent().getStringExtra(Alimentacao.EXTRA_REFEICAO);
 
-        new AlertDialog.Builder(this)
+        AlertDialog dialogo = new AlertDialog.Builder(this)
                 .setTitle("Resumo do prato")
-                .setMessage(resumo)
+                .setMessage(resumo.toString())
                 .setNegativeButton("Voltar", null)
-                .setNeutralButton("Desfazer último", (dialogo, botao) -> {
+                .setNeutralButton("Desfazer último", (d, botao) -> {
                     if (confirmando || porcoes.isEmpty()) return;
 
                     porcoes.remove(porcoes.size() - 1);
@@ -375,7 +430,7 @@ public class MontePratoActivity extends AppCompatActivity {
                 })
                 .setPositiveButton(
                         refeicao == null ? "Escolher refeição" : "Confirmar",
-                        (dialogo, botao) -> {
+                        (d, botao) -> {
                             if (refeicao == null) {
                                 escolherRefeicao();
                                 return;
@@ -391,8 +446,15 @@ public class MontePratoActivity extends AppCompatActivity {
                             }
                         }
                 )
-                .show();
+                .create();
+
+        dialogo.show();
+        estilizarDialogo(dialogo);
     }
+
+    // ---------------------------------------------------------
+    // ESCOLHER REFEIÇÃO
+    // ---------------------------------------------------------
 
     private void escolherRefeicao() {
         if (confirmando) return;
@@ -400,20 +462,64 @@ public class MontePratoActivity extends AppCompatActivity {
         Alimentacao.Refeicao[] refeicoes =
                 Alimentacao.Refeicao.values();
 
-        String[] rotulos = new String[refeicoes.length];
+        LinearLayout conteudo = criarConteudoDialogo();
 
-        for (int i = 0; i < refeicoes.length; i++) {
-            rotulos[i] = refeicoes[i].rotulo;
+        adicionarTitulo(conteudo, "Em qual refeição?");
+        adicionarTexto(
+                conteudo,
+                "Escolha onde deseja registrar seu prato.",
+                CINZA,
+                14,
+                false
+        );
+
+        AlertDialog dialogo = new AlertDialog.Builder(this)
+                .setView(conteudo)
+                .create();
+
+        for (Alimentacao.Refeicao refeicao : refeicoes) {
+            TextView opcao = criarBotaoVisual(
+                    refeicao.rotulo,
+                    false
+            );
+
+            LinearLayout.LayoutParams parametros =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            dp(48)
+                    );
+
+            parametros.setMargins(0, dp(5), 0, dp(5));
+
+            conteudo.addView(opcao, parametros);
+
+            opcao.setOnClickListener(v -> {
+                dialogo.dismiss();
+                confirmarPrato(refeicao, false);
+            });
         }
 
-        new AlertDialog.Builder(this)
-                .setTitle("Em qual refeição?")
-                .setItems(rotulos, (dialogo, posicao) ->
-                        confirmarPrato(refeicoes[posicao], false)
-                )
-                .setNegativeButton("Cancelar", null)
-                .show();
+        TextView cancelar = criarBotaoVisual("CANCELAR", true);
+
+        LinearLayout.LayoutParams parametrosCancelar =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        dp(46)
+                );
+
+        parametrosCancelar.setMargins(0, dp(14), 0, 0);
+
+        conteudo.addView(cancelar, parametrosCancelar);
+
+        cancelar.setOnClickListener(v -> dialogo.dismiss());
+
+        dialogo.show();
+        estilizarDialogo(dialogo);
     }
+
+    // ---------------------------------------------------------
+    // SALVAR PRATO
+    // ---------------------------------------------------------
 
     private void confirmarPrato(
             Alimentacao.Refeicao refeicao,
@@ -436,8 +542,7 @@ public class MontePratoActivity extends AppCompatActivity {
 
         if (registros == null) {
             avisar(
-                    "O serviço de registros está indisponível. " +
-                            "O prato foi mantido."
+                    "O serviço de registros está indisponível. O prato foi mantido."
             );
             return;
         }
@@ -457,10 +562,23 @@ public class MontePratoActivity extends AppCompatActivity {
 
         confirmando = true;
 
+        LinearLayout progressoConteudo = criarConteudoDialogo();
+        adicionarTitulo(progressoConteudo, "Salvando refeição...");
+        adicionarTexto(
+                progressoConteudo,
+                "Aguarde enquanto registramos seus alimentos.",
+                CINZA,
+                14,
+                false
+        );
+
         AlertDialog progresso = new AlertDialog.Builder(this)
-                .setMessage("Salvando refeição…")
+                .setView(progressoConteudo)
                 .setCancelable(false)
-                .show();
+                .create();
+
+        progresso.show();
+        estilizarDialogo(progresso);
 
         final int orientacaoAnterior = getRequestedOrientation();
 
@@ -494,8 +612,7 @@ public class MontePratoActivity extends AppCompatActivity {
 
                 if (usuario != SessaoUsuario.atual()) {
                     avisar(
-                            "A sessão mudou. Entre na conta correta " +
-                                    "para consultar os registros."
+                            "A sessão mudou. Entre na conta correta para consultar os registros."
                     );
                     finish();
                     return;
@@ -505,8 +622,7 @@ public class MontePratoActivity extends AppCompatActivity {
                     entregarPrato(refeicao, retornar);
                 } else {
                     avisar(
-                            "Falha ao salvar. Seu prato foi mantido. " +
-                                    "Tente novamente."
+                            "Falha ao salvar. Seu prato foi mantido. Tente novamente."
                     );
                 }
             });
@@ -537,6 +653,142 @@ public class MontePratoActivity extends AppCompatActivity {
         }
 
         finish();
+    }
+
+    // ---------------------------------------------------------
+    // PERSONALIZAÇÃO VISUAL DOS DIÁLOGOS
+    // ---------------------------------------------------------
+
+    private LinearLayout criarConteudoDialogo() {
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+
+        layout.setPadding(
+                dp(22),
+                dp(22),
+                dp(22),
+                dp(20)
+        );
+
+        layout.setBackground(criarFundo(BRANCO, VERDE, 18, 2));
+
+        return layout;
+    }
+
+    private void adicionarTitulo(LinearLayout layout, String titulo) {
+        TextView texto = criarTexto(
+                titulo,
+                VERDE_ESCURO,
+                21,
+                true
+        );
+
+        texto.setPadding(0, 0, 0, dp(10));
+        layout.addView(texto);
+    }
+
+    private void adicionarTexto(
+            LinearLayout layout,
+            String mensagem,
+            int cor,
+            int tamanho,
+            boolean negrito
+    ) {
+        TextView texto = criarTexto(
+                mensagem,
+                cor,
+                tamanho,
+                negrito
+        );
+
+        texto.setPadding(0, dp(5), 0, dp(7));
+        layout.addView(texto);
+    }
+
+    private TextView criarTexto(
+            String mensagem,
+            int cor,
+            int tamanho,
+            boolean negrito
+    ) {
+        TextView texto = new TextView(this);
+
+        texto.setText(mensagem);
+        texto.setTextColor(cor);
+        texto.setTextSize(tamanho);
+
+        if (negrito) {
+            texto.setTypeface(null, Typeface.BOLD);
+        }
+
+        return texto;
+    }
+
+    private TextView criarBotaoVisual(
+            String titulo,
+            boolean preenchido
+    ) {
+        TextView botao = criarTexto(
+                titulo,
+                preenchido ? Color.WHITE : getColor(R.color.bt_green_text),
+                14,
+                true
+        );
+
+        botao.setGravity(Gravity.CENTER);
+        botao.setBackground(criarFundo(
+                preenchido ? VERDE_ESCURO : BRANCO,
+                VERDE_ESCURO,
+                10,
+                1
+        ));
+
+        return botao;
+    }
+
+    private GradientDrawable criarFundo(
+            int corFundo,
+            int corBorda,
+            int raio,
+            int largura
+    ) {
+        GradientDrawable fundo = new GradientDrawable();
+
+        fundo.setColor(corFundo);
+        fundo.setCornerRadius(dp(raio));
+
+        if (largura > 0) {
+            fundo.setStroke(dp(largura), corBorda);
+        }
+
+        return fundo;
+    }
+
+    private void estilizarDialogo(AlertDialog dialogo) {
+        if (dialogo.getWindow() != null) {
+            dialogo.getWindow().setBackgroundDrawable(
+                    criarFundo(BRANCO, VERDE, 18, 2)
+            );
+        }
+
+        int[] botoes = {
+                AlertDialog.BUTTON_POSITIVE,
+                AlertDialog.BUTTON_NEGATIVE,
+                AlertDialog.BUTTON_NEUTRAL
+        };
+
+        for (int id : botoes) {
+            if (dialogo.getButton(id) != null) {
+                dialogo.getButton(id).setTextColor(getColor(R.color.bt_green_text));
+                dialogo.getButton(id).setAllCaps(false);
+                dialogo.getButton(id).setTypeface(null, Typeface.BOLD);
+            }
+        }
+    }
+
+    private int dp(float valor) {
+        return (int) (valor * getResources()
+                .getDisplayMetrics().density + 0.5f);
     }
 
     private void avisar(String mensagem) {

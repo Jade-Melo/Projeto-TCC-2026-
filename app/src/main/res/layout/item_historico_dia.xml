@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="28dp"
         android:text="Hoje"
-        android:textColor="#222222"
+        android:textColor="@color/bt_text"
         android:textSize="18sp"
         android:textStyle="bold" />
 
@@ -20,7 +20,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="5dp"
         android:text="Consumir 0 Kcal"
-        android:textColor="#777777"
+        android:textColor="@color/bt_secondary"
         android:textSize="13sp" />
 
     <TextView
@@ -28,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="0 Consumidas"
-        android:textColor="#222222"
+        android:textColor="@color/bt_text"
         android:textSize="13sp" />
 
     <ProgressBar
@@ -41,6 +41,15 @@
         android:progress="0"
         android:progressDrawable="@drawable/progress_green" />
 
+    <TextView
+        android:id="@+id/txtAvisoCaloriasDia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/bt_error"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -48,11 +57,11 @@
         android:orientation="horizontal"
         android:weightSum="3">
 
-        <!-- CARBS -->
+        <!-- CARBOIDRATOS -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="80dp"
-            android:layout_marginStart="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="100dp"
             android:layout_marginEnd="7dp"
             android:layout_weight="1"
             android:background="@drawable/card_historico"
@@ -63,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Carbs"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="11sp" />
 
             <TextView
@@ -72,8 +81,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="0/0g"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/txtAvisoCarbsDia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:textColor="@color/bt_error"
+                android:textSize="9sp"
+                android:visibility="gone" />
 
             <ProgressBar
                 android:id="@+id/progressCarbsDia"
@@ -86,10 +105,11 @@
                 android:progressDrawable="@drawable/progress_red" />
         </LinearLayout>
 
-        <!-- PROTEÍNA -->
+        <!-- PROTEINA -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="80dp"
+            android:layout_height="wrap_content"
+            android:minHeight="100dp"
             android:layout_marginStart="3dp"
             android:layout_marginEnd="3dp"
             android:layout_weight="1"
@@ -101,7 +121,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Proteína"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="11sp" />
 
             <TextView
@@ -110,8 +130,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="0/0g"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/txtAvisoProteinaDia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:textColor="@color/bt_error"
+                android:textSize="9sp"
+                android:visibility="gone" />
 
             <ProgressBar
                 android:id="@+id/progressProteinaDia"
@@ -127,9 +157,9 @@
         <!-- GORDURA -->
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="80dp"
+            android:layout_height="wrap_content"
+            android:minHeight="100dp"
             android:layout_marginStart="7dp"
-            android:layout_marginEnd="0dp"
             android:layout_weight="1"
             android:background="@drawable/card_historico"
             android:orientation="vertical"
@@ -139,7 +169,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Gordura"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="11sp" />
 
             <TextView
@@ -148,8 +178,18 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="0/0g"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/txtAvisoGorduraDia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:textColor="@color/bt_error"
+                android:textSize="9sp"
+                android:visibility="gone" />
 
             <ProgressBar
                 android:id="@+id/progressGorduraDia"

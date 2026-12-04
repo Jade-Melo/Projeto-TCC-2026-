@@ -2,8 +2,8 @@ package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.DashPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -13,22 +13,24 @@ public class GraficoEvolucaoView extends View {
     private Paint paintGrade;
     private Paint paintTexto;
     private Paint paintPonto;
+    private Paint paintMeta;
 
     private float[] valores;
     private String[] dias;
 
     private String unidade = "g";
-    private float valorMaximo = 349f;
+
+    private float valorMaximo = 500f;
+    private float metaReferencia = -1f;
+
+    private static final int COR_ALERTA = 0xFFD94343;
 
     public GraficoEvolucaoView(Context context) {
         super(context);
         inicializar();
     }
 
-    public GraficoEvolucaoView(
-            Context context,
-            AttributeSet attrs
-    ) {
+    public GraficoEvolucaoView(Context context, AttributeSet attrs) {
         super(context, attrs);
         inicializar();
     }
@@ -47,17 +49,27 @@ public class GraficoEvolucaoView extends View {
         paintLinha = new Paint(Paint.ANTI_ALIAS_FLAG);
         paintLinha.setStyle(Paint.Style.STROKE);
         paintLinha.setStrokeWidth(5f);
+        paintLinha.setStrokeCap(Paint.Cap.ROUND);
+        paintLinha.setStrokeJoin(Paint.Join.ROUND);
 
         paintGrade = new Paint(Paint.ANTI_ALIAS_FLAG);
         paintGrade.setStyle(Paint.Style.STROKE);
         paintGrade.setStrokeWidth(1f);
-        paintGrade.setColor(0xFFD9D9D9);
+        paintGrade.setColor(getContext().getColor(com.example.balancetech_tcc_equipe05.R.color.bt_border));
 
         paintTexto = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paintTexto.setColor(0xFF222222);
+        paintTexto.setColor(getContext().getColor(com.example.balancetech_tcc_equipe05.R.color.bt_text));
 
         paintPonto = new Paint(Paint.ANTI_ALIAS_FLAG);
         paintPonto.setStyle(Paint.Style.FILL);
+
+        paintMeta = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paintMeta.setColor(COR_ALERTA);
+        paintMeta.setStyle(Paint.Style.STROKE);
+        paintMeta.setStrokeWidth(2f);
+        paintMeta.setPathEffect(
+                new DashPathEffect(new float[]{12f, 8f}, 0f)
+        );
 
         dias = new String[]{
                 "S", "S", "T", "Q", "Q", "S", "S",
@@ -94,10 +106,7 @@ public class GraficoEvolucaoView extends View {
             return;
         }
 
-        // =========================
-        // GRADE
-        // =========================
-
+        // GRADE E VALORES LATERAIS.
         int quantidadeNiveis = 6;
 
         for (int i = 0; i < quantidadeNiveis; i++) {
@@ -106,8 +115,7 @@ public class GraficoEvolucaoView extends View {
                     (float) i / (quantidadeNiveis - 1);
 
             float y =
-                    margemSuperior +
-                            (alturaGrafico * proporcao);
+                    margemSuperior + (alturaGrafico * proporcao);
 
             canvas.drawLine(
                     margemEsquerda,
@@ -118,8 +126,7 @@ public class GraficoEvolucaoView extends View {
             );
 
             float valorNivel =
-                    valorMaximo -
-                            (valorMaximo * proporcao);
+                    valorMaximo - (valorMaximo * proporcao);
 
             String textoNivel =
                     formatarValor(valorNivel) + " " + unidade;
@@ -135,87 +142,87 @@ public class GraficoEvolucaoView extends View {
             );
         }
 
-        // =========================
-        // DISTÂNCIA ENTRE PONTOS
-        // =========================
-
+        // DISTÂNCIA ENTRE OS PONTOS.
         float distanciaEntrePontos;
 
         if (valores.length > 1) {
-
             distanciaEntrePontos =
                     larguraGrafico / (valores.length - 1);
-
         } else {
-
             distanciaEntrePontos = 0;
         }
 
-        // =========================
-        // LINHA
-        // =========================
+        // LINHA HORIZONTAL DA META.
+        if (metaReferencia >= 0 && metaReferencia <= valorMaximo) {
 
-        Path caminho = new Path();
+            float porcentagemMeta = metaReferencia / valorMaximo;
 
-        for (int i = 0; i < valores.length; i++) {
+            float yMeta =
+                    margemSuperior
+                            + alturaGrafico
+                            - (porcentagemMeta * alturaGrafico);
 
-            float x =
-                    margemEsquerda +
-                            (distanciaEntrePontos * i);
-
-            float porcentagem =
-                    valores[i] / valorMaximo;
-
-            if (porcentagem > 1f) {
-                porcentagem = 1f;
-            }
-
-            if (porcentagem < 0f) {
-                porcentagem = 0f;
-            }
-
-            float y =
-                    margemSuperior +
-                            alturaGrafico -
-                            (porcentagem * alturaGrafico);
-
-            if (i == 0) {
-
-                caminho.moveTo(x, y);
-
-            } else {
-
-                caminho.lineTo(x, y);
-            }
+            canvas.drawLine(
+                    margemEsquerda,
+                    yMeta,
+                    largura - margemDireita,
+                    yMeta,
+                    paintMeta
+            );
         }
 
-        canvas.drawPath(caminho, paintLinha);
+        // LINHA DO GRÁFICO.
+        for (int i = 0; i < valores.length - 1; i++) {
 
-        // =========================
-        // PONTOS
-        // =========================
+            float x1 =
+                    margemEsquerda + distanciaEntrePontos * i;
 
+            float x2 =
+                    margemEsquerda + distanciaEntrePontos * (i + 1);
+
+            float y1 = calcularY(
+                    valores[i],
+                    margemSuperior,
+                    alturaGrafico
+            );
+
+            float y2 = calcularY(
+                    valores[i + 1],
+                    margemSuperior,
+                    alturaGrafico
+            );
+
+            boolean trechoAcima =
+                    metaReferencia >= 0
+                            && (valores[i] > metaReferencia
+                            || valores[i + 1] > metaReferencia);
+
+            paintLinha.setColor(
+                    trechoAcima ? COR_ALERTA : paintPonto.getColor()
+            );
+
+            canvas.drawLine(x1, y1, x2, y2, paintLinha);
+        }
+
+        // PONTOS DO GRÁFICO.
         for (int i = 0; i < valores.length; i++) {
 
             float x =
-                    margemEsquerda +
-                            (distanciaEntrePontos * i);
+                    margemEsquerda + distanciaEntrePontos * i;
 
-            float porcentagem =
-                    valores[i] / valorMaximo;
+            float y = calcularY(
+                    valores[i],
+                    margemSuperior,
+                    alturaGrafico
+            );
 
-            if (porcentagem > 1f) {
-                porcentagem = 1f;
-            }
+            boolean acimaDaMeta =
+                    metaReferencia >= 0
+                            && valores[i] > metaReferencia;
 
-            if (porcentagem < 0f) {
-                porcentagem = 0f;
-            }
-
-            float y =
-                    margemSuperior +
-                            alturaGrafico -
-                            (porcentagem * alturaGrafico);
+            paintPonto.setColor(
+                    acimaDaMeta ? COR_ALERTA : paintLinha.getColor()
+            );
 
             canvas.drawCircle(
                     x,
@@ -225,10 +232,7 @@ public class GraficoEvolucaoView extends View {
             );
         }
 
-        // =========================
-        // DIAS
-        // =========================
-
+        // DIAS.
         paintTexto.setTextAlign(Paint.Align.CENTER);
         paintTexto.setTextSize(20f);
 
@@ -237,8 +241,7 @@ public class GraficoEvolucaoView extends View {
              i++) {
 
             float x =
-                    margemEsquerda +
-                            (distanciaEntrePontos * i);
+                    margemEsquerda + distanciaEntrePontos * i;
 
             canvas.drawText(
                     dias[i],
@@ -249,10 +252,25 @@ public class GraficoEvolucaoView extends View {
         }
     }
 
-    // =========================
-    // CARBOIDRATOS
-    // =========================
+    private float calcularY(
+            float valor,
+            float margemSuperior,
+            float alturaGrafico
+    ) {
 
+        float porcentagem = valor / valorMaximo;
+
+        porcentagem = Math.max(
+                0f,
+                Math.min(1f, porcentagem)
+        );
+
+        return margemSuperior
+                + alturaGrafico
+                - (porcentagem * alturaGrafico);
+    }
+
+    // CARBOIDRATOS.
     public void mostrarCarbs() {
 
         valores = new float[]{
@@ -263,19 +281,16 @@ public class GraficoEvolucaoView extends View {
         };
 
         unidade = "g";
-        valorMaximo = 349f;
+        valorMaximo = 500f;
+        metaReferencia = 349f;
 
-        // Mesma cor do progress_red do Histórico
         paintLinha.setColor(0xFFE65B68);
         paintPonto.setColor(0xFFE65B68);
 
         invalidate();
     }
 
-    // =========================
-    // GORDURAS
-    // =========================
-
+    // GORDURAS.
     public void mostrarGorduras() {
 
         valores = new float[]{
@@ -286,19 +301,16 @@ public class GraficoEvolucaoView extends View {
         };
 
         unidade = "g";
-        valorMaximo = 175f;
+        valorMaximo = 200f;
+        metaReferencia = 175f;
 
-        // Mesma cor do progress_blue do Histórico
         paintLinha.setColor(0xFF3295D5);
         paintPonto.setColor(0xFF3295D5);
 
         invalidate();
     }
 
-    // =========================
-    // PROTEÍNAS
-    // =========================
-
+    // PROTEÍNAS.
     public void mostrarProteinas() {
 
         valores = new float[]{
@@ -309,34 +321,120 @@ public class GraficoEvolucaoView extends View {
         };
 
         unidade = "g";
-        valorMaximo = 209f;
+        valorMaximo = 300f;
+        metaReferencia = 209f;
 
-        // Mesma cor do progress_purple do Histórico
         paintLinha.setColor(0xFFB64ACB);
         paintPonto.setColor(0xFFB64ACB);
 
         invalidate();
     }
 
-    // =========================
-    // DADOS REAIS (SerieEvolucao)
-    // =========================
+    // DADOS REAIS.
+    public void mostrarSerie(
+            float[] novosValores,
+            String[] novosRotulos,
+            float novoValorMaximo,
+            String novaUnidade,
+            int cor
+    ) {
+        mostrarSerie(
+                novosValores,
+                novosRotulos,
+                novoValorMaximo,
+                novaUnidade,
+                cor,
+                -1f
+        );
+    }
 
-    public void mostrarSerie(float[] novosValores, String[] novosRotulos,
-                             float novoValorMaximo, String novaUnidade, int cor) {
+    // DADOS REAIS COM META.
+    public void mostrarSerie(
+            float[] novosValores,
+            String[] novosRotulos,
+            float novoValorMaximo,
+            String novaUnidade,
+            int cor,
+            float novaMeta
+    ) {
+
         valores = novosValores;
         dias = novosRotulos;
-        valorMaximo = novoValorMaximo > 0 ? novoValorMaximo : 1f;
+
+        metaReferencia = novaMeta;
         unidade = novaUnidade;
+
+        // Define a escala conforme o nutriente e a meta.
+        float limiteBase = obterLimiteBase(cor);
+
+        float maiorValor = Math.max(
+                novaMeta,
+                obterMaiorValor(novosValores)
+        );
+
+        valorMaximo = calcularLimite(
+                maiorValor,
+                limiteBase
+        );
+
         paintLinha.setColor(cor);
         paintPonto.setColor(cor);
+
         invalidate();
     }
 
-    // =========================
-    // ATUALIZAR DADOS
-    // =========================
+    // LIMITE BASE DE CADA NUTRIENTE.
+    private float obterLimiteBase(int cor) {
 
+        if (cor == 0xFFE65B68) {
+            return 500f;
+        }
+
+        if (cor == 0xFF3295D5) {
+            return 200f;
+        }
+
+        if (cor == 0xFFB64ACB) {
+            return 300f;
+        }
+
+        return 500f;
+    }
+
+    // ENCONTRAR O MAIOR VALOR DA SÉRIE.
+    private float obterMaiorValor(float[] dados) {
+
+        if (dados == null || dados.length == 0) {
+            return 0f;
+        }
+
+        float maior = 0f;
+
+        for (float valor : dados) {
+            maior = Math.max(maior, valor);
+        }
+
+        return maior;
+    }
+
+    // ARREDONDAR A ESCALA PARA UM LIMITE ADEQUADO.
+    private float calcularLimite(
+            float maiorValor,
+            float limiteBase
+    ) {
+
+        if (maiorValor <= limiteBase) {
+            return limiteBase;
+        }
+
+        float intervalo = limiteBase / 5f;
+
+        return (float) Math.ceil(
+                maiorValor / intervalo
+        ) * intervalo;
+    }
+
+    // ATUALIZAR DADOS.
     public void atualizarDados(
             float[] novosValores,
             float novoValorMaximo,
@@ -344,15 +442,15 @@ public class GraficoEvolucaoView extends View {
     ) {
 
         valores = novosValores;
-        valorMaximo = novoValorMaximo;
+        valorMaximo = novoValorMaximo > 0
+                ? novoValorMaximo
+                : 500f;
+
         unidade = novaUnidade;
+        metaReferencia = -1f;
 
         invalidate();
     }
-
-    // =========================
-    // FORMATAR VALORES
-    // =========================
 
     private String formatarValor(float valor) {
 

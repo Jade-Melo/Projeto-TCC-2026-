@@ -5,7 +5,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -17,17 +17,12 @@
         android:paddingEnd="12dp"
         android:paddingBottom="20dp">
 
-        <!-- ===================== -->
         <!-- TOPO -->
-        <!-- ===================== -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="65dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
-
-            <!-- MENU -->
 
             <ImageButton
                 android:id="@+id/btnMenu"
@@ -41,36 +36,24 @@
                 android:clickable="true"
                 android:focusable="true" />
 
-            <!-- ESPAÇO -->
-
             <Space
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <!-- PERFIL DA HOME -->
-            <!-- ÍCONE VERDE, SEPARADO DO ÍCONE DO MENU -->
-
             <ImageButton
                 android:id="@+id/btnPerfilHome"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:layout_marginEnd="2dp"
                 android:background="@android:color/transparent"
-                android:contentDescription="Abrir perfil"
-                android:padding="6dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_perfil_home"
-                android:clickable="true"
-                android:focusable="true" />
-
+                android:scaleType="centerCrop"
+                android:padding="0dp"
+                android:clipToOutline="true"
+                android:src="@drawable/ic_perfil_grande"
+                android:contentDescription="Perfil" />
         </LinearLayout>
 
-
-        <!-- ===================== -->
         <!-- ATALHOS -->
-        <!-- ===================== -->
-
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -81,8 +64,6 @@
                 android:layout_height="48dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
-
-                <!-- HISTÓRICO -->
 
                 <LinearLayout
                     android:id="@+id/btnHistorico"
@@ -109,11 +90,7 @@
                         android:textColor="#FFFFFF"
                         android:textSize="13sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
-
-                <!-- EVOLUÇÃO -->
 
                 <LinearLayout
                     android:id="@+id/btnEvolucao"
@@ -141,11 +118,7 @@
                         android:textColor="#FFFFFF"
                         android:textSize="13sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
-
-                <!-- MONTE SEU PRATO -->
 
                 <LinearLayout
                     android:id="@+id/btnMontePrato"
@@ -173,27 +146,15 @@
                         android:textColor="#FFFFFF"
                         android:textSize="13sp"
                         android:textStyle="bold" />
-
                 </LinearLayout>
-
             </LinearLayout>
-
         </HorizontalScrollView>
-
-
-        <!-- ===================== -->
-        <!-- ESPAÇO -->
-        <!-- ===================== -->
 
         <Space
             android:layout_width="match_parent"
             android:layout_height="12dp" />
 
-
-        <!-- ===================== -->
         <!-- BANNER -->
-        <!-- ===================== -->
-
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="155dp"
@@ -212,7 +173,6 @@
                 android:clipToOutline="true"
                 android:background="@drawable/banner_background" />
 
-            <!-- Área clicável sobre "Monte seu prato" -->
             <View
                 android:id="@+id/btnBannerMontePrato"
                 android:layout_width="190dp"
@@ -223,20 +183,16 @@
                 android:background="@android:color/transparent"
                 android:clickable="true"
                 android:focusable="true" />
-
         </FrameLayout>
 
-        <!-- ===================== -->
-        <!-- HOJE -->
-        <!-- ===================== -->
-
+        <!-- RESUMO DO DIA -->
         <TextView
             android:id="@+id/txtHoje"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Hoje"
-            android:textColor="#222222"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -246,7 +202,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Consumir 2.100 Kcal"
-            android:textColor="#555555"
+            android:textColor="@color/bt_secondary"
             android:textSize="15sp" />
 
         <TextView
@@ -254,27 +210,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="1.600 Consumidas"
-            android:textColor="#555555"
+            android:textColor="@color/bt_secondary"
             android:textSize="15sp" />
 
-
         <!-- BARRA DE CALORIAS -->
-
         <ProgressBar
             android:id="@+id/progressCalorias"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="12dp"
             android:layout_marginTop="8dp"
-            android:max="2100"
-            android:progress="1600"
+            android:max="100"
+            android:progress="76"
             android:progressTint="#57905C" />
 
+        <TextView
+            android:id="@+id/txtAvisoCalorias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/bt_error"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
-        <!-- ===================== -->
         <!-- MACRONUTRIENTES -->
-        <!-- ===================== -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -282,22 +241,21 @@
             android:orientation="horizontal">
 
             <!-- CARBOIDRATOS -->
-
             <LinearLayout
                 android:id="@+id/cardCarboidratos"
                 android:layout_width="0dp"
-                android:layout_height="100dp"
+                android:layout_height="116dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:background="@drawable/card_background"
                 android:orientation="vertical"
-                android:padding="10dp">
+                android:padding="8dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Carbs"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -307,7 +265,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="211/349g"
-                    android:textColor="#555555"
+                    android:textColor="@color/bt_secondary"
                     android:textSize="12sp" />
 
                 <ProgressBar
@@ -316,25 +274,32 @@
                     android:layout_width="match_parent"
                     android:layout_height="7dp"
                     android:layout_marginTop="10dp"
-                    android:max="349"
-                    android:progress="211"
+                    android:max="100"
+                    android:progress="60"
                     android:progressTint="#E65B68" />
 
+                <TextView
+                    android:id="@+id/txtAvisoCarbs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/bt_error"
+                    android:textSize="9sp"
+                    android:maxLines="2"
+                    android:visibility="gone" />
             </LinearLayout>
 
-
             <!-- PROTEÍNA -->
-
             <LinearLayout
                 android:id="@+id/cardProteina"
                 android:layout_width="0dp"
-                android:layout_height="100dp"
+                android:layout_height="116dp"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:background="@drawable/card_background"
                 android:orientation="vertical"
-                android:padding="10dp"
+                android:padding="8dp"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -342,7 +307,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Proteína"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -352,7 +317,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="143/209g"
-                    android:textColor="#555555"
+                    android:textColor="@color/bt_secondary"
                     android:textSize="12sp" />
 
                 <ProgressBar
@@ -361,24 +326,31 @@
                     android:layout_width="match_parent"
                     android:layout_height="7dp"
                     android:layout_marginTop="10dp"
-                    android:max="209"
-                    android:progress="143"
+                    android:max="100"
+                    android:progress="68"
                     android:progressTint="#B64ACB" />
 
+                <TextView
+                    android:id="@+id/txtAvisoProteina"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/bt_error"
+                    android:textSize="9sp"
+                    android:maxLines="2"
+                    android:visibility="gone" />
             </LinearLayout>
 
-
             <!-- GORDURA -->
-
             <LinearLayout
                 android:id="@+id/cardGordura"
                 android:layout_width="0dp"
-                android:layout_height="100dp"
+                android:layout_height="116dp"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:background="@drawable/card_background"
                 android:orientation="vertical"
-                android:padding="10dp"
+                android:padding="8dp"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -386,7 +358,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Gordura"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -396,7 +368,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:text="108/175g"
-                    android:textColor="#555555"
+                    android:textColor="@color/bt_secondary"
                     android:textSize="12sp" />
 
                 <ProgressBar
@@ -405,19 +377,23 @@
                     android:layout_width="match_parent"
                     android:layout_height="7dp"
                     android:layout_marginTop="10dp"
-                    android:max="175"
-                    android:progress="108"
+                    android:max="100"
+                    android:progress="62"
                     android:progressTint="#3295D5" />
 
+                <TextView
+                    android:id="@+id/txtAvisoGordura"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/bt_error"
+                    android:textSize="9sp"
+                    android:maxLines="2"
+                    android:visibility="gone" />
             </LinearLayout>
-
         </LinearLayout>
 
-
-        <!-- ===================== -->
         <!-- CONTEÚDOS -->
-        <!-- ===================== -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -425,7 +401,6 @@
             android:orientation="horizontal">
 
             <!-- JEJUM -->
-
             <LinearLayout
                 android:id="@+id/cardJejum"
                 android:layout_width="0dp"
@@ -448,15 +423,12 @@
                     android:layout_height="45dp"
                     android:gravity="center_vertical"
                     android:text="O que é jejum?"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="14sp"
                     android:textStyle="bold" />
-
             </LinearLayout>
 
-
             <!-- MASSA MAGRA -->
-
             <LinearLayout
                 android:id="@+id/cardMassaMagra"
                 android:layout_width="0dp"
@@ -479,14 +451,10 @@
                     android:layout_height="45dp"
                     android:gravity="center_vertical"
                     android:text="Ganho de massa magra"
-                    android:textColor="#333333"
+                    android:textColor="@color/bt_text"
                     android:textSize="14sp"
                     android:textStyle="bold" />
-
             </LinearLayout>
-
         </LinearLayout>
-
     </LinearLayout>
-
 </ScrollView>

@@ -26,19 +26,9 @@ public class SobreNosActivity extends AppCompatActivity {
         // MENU
         // =========================
 
-        btnMenu = findViewById(R.id.btnMenu);
-
-        btnMenu.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    SobreNosActivity.this,
-                    MenuActivity.class
-            );
-
-            // NÃO usar finish() aqui.
-            // A tela Sobre Nós deve continuar atrás do menu.
-            startActivity(intent);
-        });
+        findViewById(R.id.btnMenu).setOnClickListener(v ->
+                MenuActivity.abrir(this)
+        );
 
 
         // =========================

@@ -2,11 +2,13 @@
 
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
-    <!-- FUNDO ESCURECIDO -->
+    <!-- FUNDO SEMITRANSPARENTE -->
+
     <View
         android:id="@+id/menuFora"
         android:layout_width="match_parent"
@@ -15,7 +17,8 @@
         android:clickable="true"
         android:focusable="true" />
 
-    <!-- PAINEL DO MENU -->
+    <!-- PAINEL LATERAL -->
+
     <ScrollView
         android:id="@+id/painelMenu"
         android:layout_width="240dp"
@@ -33,31 +36,45 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:padding="14dp">
 
-            <!-- CABEÇALHO -->
+            <!-- PERFIL DO USUÁRIO -->
+
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="20dp"
                 android:paddingStart="8dp">
 
                 <ImageView
                     android:id="@+id/imgUsuario"
-                    android:layout_width="55dp"
-                    android:layout_height="55dp"
+                    android:layout_width="65dp"
+                    android:layout_height="65dp"
                     android:src="@drawable/ic_perfil_grande"
                     android:scaleType="centerCrop"
-                    android:contentDescription="Foto do usuário" />
+                    android:contentDescription="Foto do usuário"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <TextView
                     android:id="@+id/txtNomeUsuario"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Usuário"
+                    android:textColor="@color/bt_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Nome Usuario"
-                    android:textColor="#333333"
+                    android:text="Minha conta"
+                    android:textColor="@color/bt_secondary"
                     android:textSize="13sp" />
 
             </LinearLayout>
@@ -65,26 +82,21 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E5E5E5" />
+                android:background="@color/bt_border" />
 
-            <!-- HOME -->
-            <LinearLayout
-                android:id="@+id/menuHome"
-                style="@style/MenuItem"
-                android:layout_marginTop="12dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="5dp"
+                android:text="PREFERÊNCIAS"
+                android:textColor="@color/bt_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08" />
 
-                <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@drawable/ic_home"
-                    android:contentDescription="Home" />
+            <!-- CONECTAR BALANÇA -->
 
-                <TextView
-                    style="@style/MenuText"
-                    android:text="Home" />
-
-            </LinearLayout>
-
-            <!-- BALANÇA -->
             <LinearLayout
                 android:id="@+id/menuBalanca"
                 style="@style/MenuItem">
@@ -92,31 +104,16 @@
                 <ImageView
                     style="@style/MenuIcon"
                     android:src="@drawable/ic_balanca"
-                    android:contentDescription="Conecte a balança" />
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     style="@style/MenuText"
-                    android:text="Conecte a balança" />
+                    android:text="Conectar balança" />
 
             </LinearLayout>
 
-            <!-- MONTE SEU PRATO -->
-            <LinearLayout
-                android:id="@+id/menuMontePrato"
-                style="@style/MenuItem">
+            <!-- MINHAS REFEIÇÕES -->
 
-                <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@drawable/ic_monte_prato"
-                    android:contentDescription="Monte seu prato" />
-
-                <TextView
-                    style="@style/MenuText"
-                    android:text="Monte seu prato" />
-
-            </LinearLayout>
-
-            <!-- REFEIÇÕES -->
             <LinearLayout
                 android:id="@+id/menuRefeicoes"
                 style="@style/MenuItem">
@@ -124,63 +121,34 @@
                 <ImageView
                     style="@style/MenuIcon"
                     android:src="@drawable/ic_refeicoes"
-                    android:contentDescription="Refeições" />
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     style="@style/MenuText"
-                    android:text="Refeições" />
+                    android:text="Minhas refeições" />
 
             </LinearLayout>
 
-            <!-- HISTÓRICO -->
+            <!-- CONFIGURAÇÕES -->
+
             <LinearLayout
-                android:id="@+id/menuHistorico"
+                android:id="@+id/menuConfiguracoes"
                 style="@style/MenuItem">
 
                 <ImageView
                     style="@style/MenuIcon"
-                    android:src="@drawable/ic_historico"
-                    android:contentDescription="Histórico" />
+                    android:src="@android:drawable/ic_menu_preferences"
+                    android:background="#FFFFFF"
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     style="@style/MenuText"
-                    android:text="Histórico" />
-
-            </LinearLayout>
-
-            <!-- EVOLUÇÃO -->
-            <LinearLayout
-                android:id="@+id/menuEvolucao"
-                style="@style/MenuItem">
-
-                <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@drawable/ic_evolucao"
-                    android:contentDescription="Evolução" />
-
-                <TextView
-                    style="@style/MenuText"
-                    android:text="Evolução" />
-
-            </LinearLayout>
-
-            <!-- PERFIL -->
-            <LinearLayout
-                android:id="@+id/menuPerfil"
-                style="@style/MenuItem">
-
-                <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@drawable/ic_perfil"
-                    android:contentDescription="Perfil" />
-
-                <TextView
-                    style="@style/MenuText"
-                    android:text="Perfil" />
+                    android:text="Configurações" />
 
             </LinearLayout>
 
             <!-- SOBRE NÓS -->
+
             <LinearLayout
                 android:id="@+id/btnSobreNos"
                 style="@style/MenuItem">
@@ -188,11 +156,70 @@
                 <ImageView
                     style="@style/MenuIcon"
                     android:src="@drawable/ic_sobre_nos"
-                    android:contentDescription="Sobre nós" />
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     style="@style/MenuText"
                     android:text="Sobre nós" />
+
+            </LinearLayout>
+
+            <!-- AJUDA E SUPORTE -->
+
+            <LinearLayout
+                android:id="@+id/menuAjuda"
+                style="@style/MenuItem">
+
+                <ImageView
+                    style="@style/MenuIcon"
+                    android:src="@android:drawable/ic_menu_help"
+                    android:background="#FFFFFF"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    style="@style/MenuText"
+                    android:text="Ajuda e suporte" />
+
+            </LinearLayout>
+
+            <!-- DIVISÓRIA -->
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="10dp"
+                android:background="@color/bt_border" />
+
+            <!-- SAIR DA CONTA -->
+
+            <LinearLayout
+                android:id="@+id/menuSair"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="23dp"
+                    android:layout_height="23dp"
+                    android:src="@android:drawable/ic_lock_power_off"
+                    android:background="#D94343"
+                    tools:ignore="UseAppTint" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Sair da conta"
+                    android:textColor="@color/bt_error"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
 

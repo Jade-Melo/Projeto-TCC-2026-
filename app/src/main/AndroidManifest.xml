@@ -26,6 +26,8 @@
         android:allowBackup="true"
         android:label="Balance Tech"
         android:supportsRtl="true"
+        android:icon="@mipmap/logocelular"
+        android:roundIcon="@mipmap/logocelular_round"
         android:theme="@style/Theme.BalanceTech_TCC_Equipe05">
 
         <!-- SPLASH / TELA INICIAL -->

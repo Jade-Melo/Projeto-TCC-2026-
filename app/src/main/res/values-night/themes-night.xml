@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.BalanceTech_TCC_Equipe05" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/bt_primary</item>
+        <item name="colorOnPrimary">@color/bt_on_primary</item>
+        <item name="colorSecondary">@color/bt_primary</item>
+        <item name="colorOnSecondary">@color/bt_on_primary</item>
+        <item name="colorSurface">@color/bt_surface</item>
+        <item name="colorOnSurface">@color/bt_text</item>
+        <item name="colorSurfaceVariant">@color/bt_soft</item>
+        <item name="colorOnSurfaceVariant">@color/bt_secondary</item>
+        <item name="android:colorBackground">@color/bt_background</item>
+        <item name="android:windowBackground">@color/bt_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowAnimationStyle">@style/BalanceTechSemTransicao</item>
+    </style>
+    <style name="Theme.BalanceTech_TCC_Equipe05" parent="Base.Theme.BalanceTech_TCC_Equipe05"/>
+    <style name="Theme.BalanceTech.Menu" parent="Base.Theme.BalanceTech_TCC_Equipe05">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+    <style name="BalanceTechSemTransicao">
+        <item name="android:activityOpenEnterAnimation">@anim/sem_transicao</item>
+        <item name="android:activityOpenExitAnimation">@anim/sem_transicao</item>
+        <item name="android:activityCloseEnterAnimation">@anim/sem_transicao</item>
+        <item name="android:activityCloseExitAnimation">@anim/sem_transicao</item>
+    </style>
+</resources>

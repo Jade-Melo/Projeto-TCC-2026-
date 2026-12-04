@@ -4,7 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -17,10 +17,7 @@
         android:paddingTop="20dp"
         android:paddingBottom="30dp">
 
-        <!-- ========================= -->
         <!-- CABEÇALHO -->
-        <!-- ========================= -->
-
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="60dp"
@@ -42,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
                 android:text="Evolução"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -59,17 +56,13 @@
 
         </RelativeLayout>
 
-
-        <!-- ========================= -->
         <!-- CALORIAS -->
-        <!-- ========================= -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="Calorias"
-            android:textColor="#222222"
+            android:textColor="@color/bt_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -79,7 +72,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:text="2.885 / 3.000 Kcal"
-            android:textColor="#777777"
+            android:textColor="@color/bt_secondary"
             android:textSize="13sp" />
 
         <ProgressBar
@@ -92,24 +85,26 @@
             android:progress="96"
             android:progressDrawable="@drawable/progress_green" />
 
+        <TextView
+            android:id="@+id/txtAvisoCaloriasEvolucao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/bt_error"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
-        <!-- ========================= -->
         <!-- NUTRIENTES -->
-        <!-- ========================= -->
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Nutrientes"
-            android:textColor="#222222"
+            android:textColor="@color/bt_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <!-- ========================= -->
         <!-- BOTÕES -->
-        <!-- ========================= -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="48dp"
@@ -165,11 +160,7 @@
 
         </LinearLayout>
 
-
-        <!-- ========================= -->
         <!-- META / ATUAL -->
-        <!-- ========================= -->
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -180,7 +171,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Meta: "
-                android:textColor="#777777"
+                android:textColor="@color/bt_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -188,7 +179,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="349 g"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -197,7 +188,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="25dp"
                 android:text="Atual: "
-                android:textColor="#777777"
+                android:textColor="@color/bt_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -205,23 +196,66 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="211 g"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
+        <!-- AVISO DE EXCESSO DO NUTRIENTE -->
+        <TextView
+            android:id="@+id/txtAvisoEvolucao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/bt_error"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
-        <!-- ========================= -->
         <!-- GRÁFICO -->
-        <!-- ========================= -->
+        <com.example.balancetech_tcc_equipe05.activites.GraficoEvolucaoView
+            android:id="@+id/graficoEvolucao"
+            android:layout_width="match_parent"
+            android:layout_height="380dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="5dp" />
 
-    <com.example.balancetech_tcc_equipe05.activites.GraficoEvolucaoView
-        android:id="@+id/graficoEvolucao"
-        android:layout_width="match_parent"
-        android:layout_height="380dp"
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="15dp" />
+        <!-- LEGENDA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="15dp">
+
+            <View
+                android:layout_width="22dp"
+                android:layout_height="3dp"
+                android:background="#D94343" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Meta"
+                android:textColor="@color/bt_secondary"
+                android:textSize="11sp" />
+
+            <View
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginStart="18dp"
+                android:background="#D94343" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Acima da meta"
+                android:textColor="@color/bt_secondary"
+                android:textSize="11sp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

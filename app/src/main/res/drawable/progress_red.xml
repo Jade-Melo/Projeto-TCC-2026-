@@ -4,7 +4,7 @@
 
     <item android:id="@android:id/background">
         <shape>
-            <solid android:color="#D3D3D3" />
+            <solid android:color="@color/bt_track" />
             <corners android:radius="10dp" />
         </shape>
     </item>

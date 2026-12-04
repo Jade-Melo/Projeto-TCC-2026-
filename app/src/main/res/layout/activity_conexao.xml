@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FFFFFF">
+    android:background="@color/bt_background">
 
     <!-- ========================= -->
     <!-- CABEÇALHO -->
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:text="Como se conectar?"
-            android:textColor="#222222"
+            android:textColor="@color/bt_text"
             android:textSize="21sp"
             android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#EEEEEE" />
+        android:background="@color/bt_border" />
 
 
     <!-- ========================= -->
@@ -94,14 +94,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="1º Ligue o dispositivo Bluetooth e coloque-o em modo de pareamento."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -109,14 +109,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="2º Ative o Bluetooth do celular nas configurações."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -124,14 +124,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="3º Procure o dispositivo na lista de aparelhos disponíveis."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -139,14 +139,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="4º Selecione o dispositivo e confirme o pareamento, se necessário."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -154,14 +154,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="5º Abra o aplicativo e acesse a tela de conexão."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -169,14 +169,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="6º Toque em “Conectar Dispositivo”."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -184,14 +184,14 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="7º Escolha o dispositivo Bluetooth pareado na lista exibida pelo aplicativo."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#EEEEEE" />
+                android:background="@color/bt_border" />
 
 
             <TextView
@@ -199,7 +199,7 @@
                 android:layout_height="wrap_content"
                 android:padding="20dp"
                 android:text="8º Aguarde a confirmação de conexão."
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 

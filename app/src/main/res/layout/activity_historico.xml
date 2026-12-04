@@ -4,7 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -48,7 +48,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
                 android:text="Histórico"
-                android:textColor="#222222"
+                android:textColor="@color/bt_text"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="Nenhuma refeição registrada ainda."
-            android:textColor="#777777"
+            android:textColor="@color/bt_secondary"
             android:textSize="14sp"
             android:visibility="gone" />
 

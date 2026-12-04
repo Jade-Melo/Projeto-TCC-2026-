@@ -5,22 +5,46 @@
     <color name="preto">#000000</color>
 
     <!-- Fundo das Telas -->
-    <color name="fundo_aplicativo">#FFFFFF</color>
+    <color name="fundo_aplicativo">@color/bt_background</color>
 
     <!-- Botoes Principais (Verde) -->
     <color name="fundo_botao_principal">#538350</color>
     <color name="texto_botao_principal">#FFFFFF</color>
 
     <!-- Botao Social (Google) -->
-    <color name="fundo_botao_google">#EEEDF9</color>
-    <color name="texto_botao_google">#000000</color>
+    <color name="fundo_botao_google">@color/bt_social</color>
+    <color name="texto_botao_google">@color/bt_text</color>
 
     <!-- Textos do App -->
-    <color name="texto_titulo">#000000</color>
-    <color name="texto_subtitulo_e_termos">#35483A</color>
-    <color name="texto_destaque_verde">#598C53</color>
+    <color name="texto_titulo">@color/bt_text</color>
+    <color name="texto_subtitulo_e_termos">@color/bt_secondary</color>
+    <color name="texto_destaque_verde">@color/bt_green_text</color>
 
     <!-- Campos de Entrada de Texto (Inputs / EditText) -->
-    <color name="fundo_campo_texto">#D5E4D2</color>
-    <color name="borda_campo_texto">#E8F3E7</color>
+    <color name="fundo_campo_texto">@color/bt_input</color>
+    <color name="borda_campo_texto">@color/bt_border</color>
+    <color name="bt_background">#FFFFFF</color>
+    <color name="bt_surface">#FFFFFF</color>
+    <color name="bt_text">#222222</color>
+    <color name="bt_secondary">#666666</color>
+    <color name="bt_border">#E0E0E0</color>
+    <color name="bt_soft">#E8F3E9</color>
+    <color name="bt_green_text">#356B43</color>
+    <color name="bt_track">#E0E0E0</color>
+    <color name="bt_error">#D94343</color>
+    <color name="bt_primary">#57905C</color>
+    <color name="bt_on_primary">#FFFFFF</color>
+    <color name="bt_input">#D5E4D2</color>
+    <color name="bt_social">#EEEDF9</color>
+    <color name="historico_card">@color/bt_surface</color>
+    <color name="historico_card_borda">@color/bt_border</color>
+    <color name="historico_barra_fundo">@color/bt_track</color>
+    <color name="app_text_primary">@color/bt_text</color>
+    <color name="historico_verde">#57905C</color>
+    <color name="historico_vermelho">#E65B68</color>
+    <color name="historico_azul">#3295D5</color>
+    <color name="historico_roxo">#B64ACB</color>
+    <color name="app_button_green">#598C53</color>
+    <color name="app_button_text">#FFFFFF</color>
+    <color name="social_button_stroke">#D0D0D0</color>
 </resources>
