@@ -39,6 +39,8 @@ public class ConexaoActivity extends AppCompatActivity {
         @Override
         public void run() {
             String status = app.statusAtual();
+            Double peso = app.pesoAtual();
+
 
             if (app.emSimulacao()) {
                 btnConectar.setText("Simulando: " +
