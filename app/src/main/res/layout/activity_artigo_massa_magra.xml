@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -88,7 +88,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
             android:text="Otimização da hipertrofia muscular e consumo proteico"
-            android:textColor="@color/texto_titulo"
+            android:textColor="@color/bt_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -98,7 +98,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="5dp"
             android:text="Evidências recentes sobre as diretrizes nutricionais e de treinamento para o ganho de massa magra."
-            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textColor="@color/bt_secondary"
             android:textSize="14sp"
             android:lineSpacingExtra="2dp" />
 
@@ -109,7 +109,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="18dp"
             android:text="O ganho de massa magra eficiente depende da sinergia entre o estímulo mecânico do treinamento resistido e uma ingestão adequada de nutrientes. Pesquisas recentes buscam refinar as recomendações de consumo proteico e a distribuição de macronutrientes ao longo do dia para maximizar a síntese proteica muscular."
-            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textColor="@color/bt_secondary"
             android:textSize="14sp"
             android:lineSpacingExtra="3dp" />
 
@@ -119,8 +119,8 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="15dp"
-            text="O que a ciência aponta?"
-            android:textColor="@color/texto_titulo"
+            android:text="O que a ciência aponta?"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -149,7 +149,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="A ingestão diária de proteínas entre 1,6g e 2,2g por quilo de peso corporal demonstra os melhores resultados para o ganho de massa magra em praticantes de musculação."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -179,7 +179,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="A distribuição fracionada da proteína em várias refeições ao longo do dia otimiza a taxa de síntese proteica muscular em comparação a doses únicas elevadas."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -209,7 +209,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="O suporte adequado de carboidratos é essencial para manter a intensidade do treinamento de força e evitar o catabolismo proteico."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -221,7 +221,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="16dp"
             android:text="Considerações metodológicas"
-            android:textColor="@color/texto_titulo"
+            android:textColor="@color/bt_secondary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -249,7 +249,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="As respostas individuais à hipertrofia variam consideravelmente com base na genética, nível de experiência e qualidade do descanso."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -278,7 +278,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="O superávit calórico moderado favorece o ganho de tecido muscular, minimizando o acúmulo excessivo de gordura corporal."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -323,7 +323,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Monitore o consumo diário de proteínas e calorias na tela principal para garantir que você atinja suas metas de ganho de massa magra com consistência e saúde."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="#536579"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
 

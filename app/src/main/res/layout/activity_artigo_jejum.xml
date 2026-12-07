@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/bt_background"
     android:fillViewport="true"
     android:scrollbars="none">
 
@@ -89,7 +89,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="12dp"
             android:text="O que a ciência diz sobre o jejum intermitente?"
-            android:textColor="@color/texto_titulo"
+            android:textColor="@color/bt_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -99,7 +99,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="5dp"
             android:text="Uma análise científica atualizada sobre os efeitos do jejum intermitente na saúde e na alimentação."
-            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textColor="@color/bt_secondary"
             android:textSize="14sp"
             android:lineSpacingExtra="2dp" />
 
@@ -110,7 +110,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="18dp"
             android:text="O jejum intermitente é um padrão alimentar que alterna períodos de alimentação com períodos de restrição ou ausência de ingestão de alimentos. Nos últimos anos, ganhou popularidade por sua associação com o controle do peso. Entretanto, seus efeitos e benefícios precisam ser avaliados com base em evidências científicas."
-            android:textColor="@color/texto_subtitulo_e_termos"
+            android:textColor="@color/bt_secondary"
             android:textSize="14sp"
             android:lineSpacingExtra="3dp" />
 
@@ -121,7 +121,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="15dp"
             android:text="O que a revisão encontrou?"
-            android:textColor="@color/texto_titulo"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -150,7 +150,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="Foram analisados 22 estudos clínicos, envolvendo 1.995 participantes adultos de diferentes países."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -180,7 +180,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="Em comparação com orientações alimentares convencionais, o jejum intermitente apresentou pouca ou nenhuma diferença na perda de peso."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -210,7 +210,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="Os resultados sobre qualidade de vida e possíveis efeitos adversos ainda apresentam incertezas."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -222,7 +222,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="16dp"
             android:text="Limitações da pesquisa"
-            android:textColor="@color/texto_titulo"
+            android:textColor="@color/bt_text"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -250,7 +250,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="A maioria dos estudos avaliou resultados em períodos de até 12 meses, limitando as conclusões sobre efeitos a longo prazo."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -279,7 +279,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="Os pesquisadores identificaram limitações metodológicas e evidências de baixa ou muito baixa certeza para diversos resultados."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -308,7 +308,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="9dp"
                 android:text="A revisão avaliou adultos com sobrepeso ou obesidade. Seus resultados não devem ser generalizados para crianças e adolescentes."
-                android:textColor="@color/texto_subtitulo_e_termos"
+                android:textColor="@color/bt_secondary"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
         </LinearLayout>
@@ -353,7 +353,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="A alimentação equilibrada não depende de estratégias restritivas. Priorizar a variedade de alimentos, a qualidade nutricional e as necessidades individuais é fundamental para uma relação saudável com a alimentação."
-                android:textColor="@color/texto_titulo"
+                android:textColor="#536579"
                 android:textSize="14sp"
                 android:lineSpacingExtra="2dp" />
 
