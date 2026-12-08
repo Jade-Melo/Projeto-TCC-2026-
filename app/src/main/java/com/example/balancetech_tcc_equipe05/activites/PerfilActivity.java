@@ -32,7 +32,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.balancetech_tcc_equipe05.CadastroActivity;
+import com.example.balancetech_tcc_equipe05.activites.CadastroActivity;
 import com.example.balancetech_tcc_equipe05.R;
 import com.example.balancetech_tcc_equipe05.activites.dominio.CalculoNutricional;
 import com.example.balancetech_tcc_equipe05.activites.dominio.PerfilCompleto;

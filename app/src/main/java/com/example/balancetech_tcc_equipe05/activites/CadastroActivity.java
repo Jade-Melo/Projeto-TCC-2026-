@@ -1,4 +1,5 @@
-package com.example.balancetech_tcc_equipe05;
+package com.example.balancetech_tcc_equipe05.activites;
+
 
 import android.content.Intent;
 import android.os.Bundle;
