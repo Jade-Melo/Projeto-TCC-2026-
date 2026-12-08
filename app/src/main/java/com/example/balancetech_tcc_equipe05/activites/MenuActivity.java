@@ -1,3 +1,4 @@
+
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Intent;
@@ -143,7 +144,7 @@ public class MenuActivity extends AppCompatActivity {
                 fecharMenu.run()
         );
 
-        // BOTÃO VOLTAR
+        // BOTÃO VOLTAR DO ANDROID
 
         callbackVoltar[0] =
                 new OnBackPressedCallback(true) {
@@ -188,6 +189,16 @@ public class MenuActivity extends AppCompatActivity {
                 )
         );
 
+        // INÍCIO
+
+        configurarItem(
+                activity,
+                menu,
+                R.id.menuHome,
+                HomeActivity.class,
+                removerMenu
+        );
+
         // CONECTAR BALANÇA
 
         configurarItem(
@@ -220,13 +231,13 @@ public class MenuActivity extends AppCompatActivity {
 
         // CONFIGURAÇÕES
 
-        menu.findViewById(R.id.menuConfiguracoes)
-                .setOnClickListener(v -> {
-
-                    removerMenu.run();
-
-                    mostrarConfiguracoes(activity);
-                });
+        configurarItem(
+                activity,
+                menu,
+                R.id.menuConfiguracoes,
+                ConfiguracoesActivity.class,
+                removerMenu
+        );
 
         // AJUDA E SUPORTE
 
@@ -279,7 +290,9 @@ public class MenuActivity extends AppCompatActivity {
         });
     }
 
+    // =========================================================
     // SELECIONAR ITEM ATUAL
+    // =========================================================
 
     private static void configurarItem(
             AppCompatActivity activity,
@@ -298,23 +311,29 @@ public class MenuActivity extends AppCompatActivity {
         boolean selecionado =
                 activity.getClass().equals(destino);
 
+        // Mantém o fundo verde padronizado.
+
+        item.setBackgroundResource(
+                R.drawable.bg_menu_botao_verde
+        );
+
         if (selecionado) {
 
-            item.setBackgroundResource(
-                    R.drawable.menu_item_background_selected
-            );
+            // Tela atual: botão desabilitado.
 
             item.setSelected(true);
             item.setEnabled(false);
             item.setClickable(false);
+            item.setAlpha(0.55f);
 
         } else {
 
-            item.setBackgroundResource(
-                    R.drawable.menu_item_background
-            );
+            // Demais telas: botões habilitados.
 
+            item.setSelected(false);
             item.setEnabled(true);
+            item.setClickable(true);
+            item.setAlpha(1f);
 
             item.setOnClickListener(v ->
                     navegar(
@@ -326,7 +345,9 @@ public class MenuActivity extends AppCompatActivity {
         }
     }
 
+    // =========================================================
     // NAVEGAÇÃO SEM ANIMAÇÃO
+    // =========================================================
 
     private static void navegar(
             AppCompatActivity activity,
@@ -342,21 +363,42 @@ public class MenuActivity extends AppCompatActivity {
 
         Intent intent = new Intent(activity, destino);
 
-        intent.addFlags(
-                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-        );
+        if (destino.equals(HomeActivity.class)) {
+
+            // Retorna à Home existente, sem duplicar a tela.
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+                            | Intent.FLAG_ACTIVITY_SINGLE_TOP
+            );
+
+        } else {
+
+            // Reutiliza as demais telas existentes.
+
+            intent.addFlags(
+                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            );
+        }
 
         activity.startActivity(intent);
         activity.overridePendingTransition(0, 0);
     }
 
+    // =========================================================
     // CONFIGURAÇÕES
+    // =========================================================
 
-    private static void mostrarConfiguracoes(AppCompatActivity activity) {
+    private static void mostrarConfiguracoes(
+            AppCompatActivity activity
+    ) {
+
         AparenciaApp.mostrarConfiguracoes(activity);
     }
 
+    // =========================================================
     // AJUDA E SUPORTE
+    // =========================================================
 
     private static void mostrarAjuda(
             AppCompatActivity activity
@@ -375,7 +417,10 @@ public class MenuActivity extends AppCompatActivity {
                                         "e monte seu prato.\n\n" +
 
                                         "Como consultar minhas refeições?\n" +
-                                        "Acesse Minhas refeições no menu lateral."
+                                        "Acesse Minhas refeições no menu lateral.\n\n" +
+
+                                        "Como retornar à tela inicial?\n" +
+                                        "Abra o menu lateral e clique em Início."
                         )
                         .setPositiveButton("Entendi", null)
                         .create();
@@ -390,7 +435,9 @@ public class MenuActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    // =========================================================
     // CONFIRMAR SAÍDA DA CONTA
+    // =========================================================
 
     private static void confirmarSaida(
             AppCompatActivity activity
@@ -439,7 +486,9 @@ public class MenuActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    // =========================================================
     // CARREGAR FOTO E NOME DO USUÁRIO
+    // =========================================================
 
     private static void carregarUsuario(
             AppCompatActivity activity,

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- MEDIDAS PADRÃO -->
+
+    <dimen name="bt_header_height">65dp</dimen>
+    <dimen name="bt_header_margin">12dp</dimen>
+    <dimen name="bt_header_button">48dp</dimen>
+    <dimen name="bt_header_title">20sp</dimen>
+
+    <!-- MENU -->
+
+    <style name="BTHeaderMenu">
+        <item name="android:layout_width">@dimen/bt_header_button</item>
+        <item name="android:layout_height">@dimen/bt_header_button</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:src">@drawable/ic_menu</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:contentDescription">Abrir menu</item>
+    </style>
+
+    <!-- PERFIL -->
+
+    <style name="BTHeaderProfile">
+        <item name="android:layout_width">@dimen/bt_header_button</item>
+        <item name="android:layout_height">@dimen/bt_header_button</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:scaleType">centerCrop</item>
+        <item name="android:src">@drawable/ic_perfil_grande</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:contentDescription">Perfil</item>
+    </style>
+
+    <!-- TÍTULO -->
+
+    <style name="BTHeaderTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/bt_header_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/bt_text</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+</resources>

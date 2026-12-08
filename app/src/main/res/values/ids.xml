@@ -5,4 +5,5 @@
     <item name="menuHistorico" type="id" />
     <item name="menuEvolucao" type="id" />
     <item name="menuPerfil" type="id" />
+    <item name="containerSplash" type="id" />
 </resources>

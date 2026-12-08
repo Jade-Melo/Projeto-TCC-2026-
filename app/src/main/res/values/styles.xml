@@ -2,40 +2,55 @@
 
 <resources>
 
-    <!-- ESTILO DOS ITENS DO MENU -->
-    <style name="MenuItem">
+    <!-- ESTILO DOS BOTÕES DO MENU -->
 
+    <style name="BalanceMenuButton">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:layout_marginTop">7dp</item>
-        <item name="android:background">@drawable/menu_item_background</item>
-        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
         <item name="android:orientation">horizontal</item>
-        <item name="android:paddingStart">8dp</item>
-        <item name="android:paddingEnd">8dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:background">@drawable/bg_menu_botao_verde</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
-
     </style>
 
-    <!-- ESTILO DOS ÍCONES -->
-    <style name="MenuIcon">
+    <!-- ESTILO DOS ÍCONES DO MENU -->
 
+    <style name="BalanceMenuIcon">
         <item name="android:layout_width">23dp</item>
         <item name="android:layout_height">23dp</item>
         <item name="android:scaleType">fitCenter</item>
-
+        <item name="android:tint">#FFFFFF</item>
+        <item name="android:background">@android:color/transparent</item>
     </style>
 
-    <!-- ESTILO DOS TEXTOS -->
-    <style name="MenuText">
+    <!-- ESTILO DOS TEXTOS DO MENU -->
 
-        <item name="android:layout_width">wrap_content</item>
+    <style name="BalanceMenuText">
+        <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">12dp</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">14sp</item>
-
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
+
+    <!-- ESTILO DO BOTÃO SAIR DA CONTA -->
+
+    <style name="BalanceMenuLogout" parent="BalanceMenuButton">
+        <item name="android:background">@drawable/bg_menu_sair_vermelho</item>
+    </style>
+
+    <!-- COMPATIBILIDADE COM OS ESTILOS ANTIGOS -->
+
+    <style name="MenuItem" parent="BalanceMenuButton" />
+
+    <style name="MenuIcon" parent="BalanceMenuIcon" />
+
+    <style name="MenuText" parent="BalanceMenuText" />
 
 </resources>

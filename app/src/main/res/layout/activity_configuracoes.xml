@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bt_background"
+    android:orientation="vertical">
+
+    <!-- CABEÇALHO PADRONIZADO -->
+
+    <RelativeLayout
+        android:id="@+id/cabecalhoPadrao"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/bt_header_height"
+        android:paddingStart="@dimen/bt_header_margin"
+        android:paddingEnd="@dimen/bt_header_margin">
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            style="@style/BTHeaderMenu"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"/>
+
+        <ImageButton
+            android:id="@+id/btnPerfilConfiguracoes"
+            style="@style/BTHeaderProfile"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"/>
+
+        <TextView
+            style="@style/BTHeaderTitle"
+            android:layout_toEndOf="@id/btnMenu"
+            android:layout_toStartOf="@id/btnPerfilConfiguracoes"
+            android:layout_centerVertical="true"
+            android:text="Configurações"/>
+
+    </RelativeLayout>
+
+    <!-- CONTEÚDO -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:text="APARÊNCIA"
+                android:textColor="@color/bt_green_text"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+
+            <!-- CARD DE CONFIGURAÇÕES -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_border"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="64dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Modo escuro"
+                            android:textColor="@color/bt_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="Ativar o tema escuro do aplicativo"
+                            android:textColor="@color/bt_secondary"
+                            android:textSize="13sp"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchModoEscuro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:contentDescription="Modo escuro"
+                        app:useMaterialThemeColors="true"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="12dp"
+                android:text="Personalize a aparência do Balance Tech."
+                android:textColor="@color/bt_secondary"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

@@ -1,82 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="@color/bt_background">
 
-    <!-- ========================= -->
-    <!-- CABEÇALHO -->
-    <!-- ========================= -->
+    <!-- CABEÇALHO PADRONIZADO -->
 
     <RelativeLayout
+        android:id="@+id/cabecalhoPadrao"
         android:layout_width="match_parent"
-        android:layout_height="75dp"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp">
-
-        <!-- MENU -->
+        android:layout_height="@dimen/bt_header_height"
+        android:paddingStart="@dimen/bt_header_margin"
+        android:paddingEnd="@dimen/bt_header_margin">
 
         <ImageButton
             android:id="@+id/btnMenu"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            style="@style/BTHeaderMenu"
             android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:background="@android:color/transparent"
-            android:contentDescription="Abrir menu"
-            android:padding="8dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_menu"
-            android:clickable="true"
-            android:focusable="true" />
-
-
-        <!-- TÍTULO -->
-
-        <TextView
-            android:id="@+id/titulo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="Como se conectar?"
-            android:textColor="@color/bt_text"
-            android:textSize="21sp"
-            android:textStyle="bold" />
-
-
-        <!-- PERFIL -->
+            android:layout_centerVertical="true" />
 
         <ImageButton
             android:id="@+id/btnPerfilConexao"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            style="@style/BTHeaderProfile"
             android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+
+        <TextView
+            android:id="@+id/titulo"
+            style="@style/BTHeaderTitle"
             android:layout_centerVertical="true"
-            android:background="@android:color/transparent"
-            android:contentDescription="Abrir perfil"
-            android:padding="6dp"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_perfil_home"
-            android:clickable="true"
-            android:focusable="true" />
+            android:layout_toEndOf="@id/btnMenu"
+            android:layout_toStartOf="@id/btnPerfilConexao"
+            android:text="Balança" />
 
     </RelativeLayout>
 
-
-    <!-- LINHA -->
+    <!-- DIVISÓRIA -->
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/bt_border" />
 
-
-    <!-- ========================= -->
-    <!-- INSTRUÇÕES -->
-    <!-- ========================= -->
+    <!-- INSTRUÇÕES DE CONEXÃO -->
 
     <ScrollView
         android:layout_width="match_parent"
@@ -103,7 +72,6 @@
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
 
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -117,7 +85,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
-
 
             <TextView
                 android:layout_width="match_parent"
@@ -133,7 +100,6 @@
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
 
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -147,7 +113,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
-
 
             <TextView
                 android:layout_width="match_parent"
@@ -163,7 +128,6 @@
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
 
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -177,7 +141,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
-
 
             <TextView
                 android:layout_width="match_parent"
@@ -193,7 +156,6 @@
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
 
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -207,10 +169,7 @@
 
     </ScrollView>
 
-
-    <!-- ========================= -->
-    <!-- BOTÃO -->
-    <!-- ========================= -->
+    <!-- BOTÃO DE CONEXÃO -->
 
     <LinearLayout
         android:id="@+id/areaBotao"
@@ -226,15 +185,15 @@
             android:id="@+id/btnConectar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Conectar"
-            android:textSize="18sp"
-            app:cornerRadius="8dp"
-            android:fontFamily="@font/inter_18pt_medium"
             android:layout_marginStart="30dp"
             android:layout_marginEnd="30dp"
             android:layout_marginTop="18dp"
+            android:text="Conectar"
+            android:textSize="18sp"
+            android:fontFamily="@font/inter_18pt_medium"
             android:backgroundTint="@color/fundo_botao_principal"
-            android:textColor="@color/texto_botao_principal" />
+            android:textColor="@color/texto_botao_principal"
+            app:cornerRadius="8dp" />
 
     </LinearLayout>
 

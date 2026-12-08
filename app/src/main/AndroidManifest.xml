@@ -33,7 +33,8 @@
         <!-- SPLASH / TELA INICIAL -->
         <activity
             android:name=".activites.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.BalanceTech.Splash">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -94,7 +95,7 @@
 
         <!-- CADASTRO -->
         <activity
-            android:name=".CadastroActivity"
+            android:name=".activites.CadastroActivity"
             android:exported="false" />
 
         <!-- HOME -->
@@ -146,6 +147,10 @@
         <!-- MONTE SEU PRATO -->
         <activity
             android:name=".activites.MontePratoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activites.ConfiguracoesActivity"
             android:exported="false" />
 
     </application>

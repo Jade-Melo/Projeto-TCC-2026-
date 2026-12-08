@@ -1,62 +1,114 @@
+
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
-import com.example.balancetech_tcc_equipe05.R;
-
 public final class AparenciaApp {
+
     private static final String PREFS = "balance_aparencia";
+
     private static final String TEMA = "tema";
+
     private static final int[] MODOS = {
+
             AppCompatDelegate.MODE_NIGHT_NO,
+
             AppCompatDelegate.MODE_NIGHT_YES,
+
             AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
     };
 
-    private AparenciaApp() {}
-
-    private static SharedPreferences preferencias(Context contexto) {
-        return contexto.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    private AparenciaApp() {
     }
+
+    // PREFERÊNCIAS DO APLICATIVO
+
+    private static SharedPreferences preferencias(
+            Context contexto
+    ) {
+
+        return contexto.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+        );
+    }
+
+    // RECUPERAR TEMA SALVO
 
     private static int selecionado(Context contexto) {
-        int valor = preferencias(contexto).getInt(TEMA, 2);
-        return valor >= 0 && valor < MODOS.length ? valor : 2;
+
+        int valor = preferencias(contexto)
+                .getInt(TEMA, 2);
+
+        return valor >= 0 && valor < MODOS.length
+                ? valor
+                : 2;
     }
+
+    // INICIALIZAR TEMA DO APLICATIVO
 
     public static void inicializar(Context contexto) {
-        AppCompatDelegate.setDefaultNightMode(MODOS[selecionado(contexto)]);
+
+        AppCompatDelegate.setDefaultNightMode(
+                MODOS[selecionado(contexto)]
+        );
     }
+
+    // VERIFICAR SE O MODO ESCURO ESTÁ ATIVO
 
     public static boolean escuro(Context contexto) {
-        return (contexto.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
+
+        return (
+                contexto.getResources()
+                        .getConfiguration().uiMode
+
+                        & Configuration.UI_MODE_NIGHT_MASK
+
+        ) == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    public static void mostrarConfiguracoes(AppCompatActivity activity) {
-        int[] escolha = {selecionado(activity)};
-        String[] opcoes = {"Modo claro", "Modo escuro", "Padrão do sistema"};
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle("Configurações · Aparência")
-                .setSingleChoiceItems(opcoes, escolha[0], (d, pos) -> escolha[0] = pos)
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Aplicar", (d, qual) -> {
-                    preferencias(activity).edit().putInt(TEMA, escolha[0]).apply();
-                    AppCompatDelegate.setDefaultNightMode(MODOS[escolha[0]]);
-                })
-                .create();
-        dialog.show();
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(activity.getColor(R.color.bt_green_text));
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(activity.getColor(R.color.bt_green_text));
+    // ATIVAR OU DESATIVAR MODO ESCURO
+
+    public static void definirModoEscuro(
+            Context contexto,
+            boolean ativado
+    ) {
+
+        int escolha = ativado ? 1 : 0;
+
+        preferencias(contexto)
+                .edit()
+                .putInt(TEMA, escolha)
+                .apply();
+
+        AppCompatDelegate.setDefaultNightMode(
+                MODOS[escolha]
+        );
+    }
+
+    // ABRIR NOVA TELA DE CONFIGURAÇÕES
+
+    public static void mostrarConfiguracoes(
+            AppCompatActivity activity
+    ) {
+
+        Intent intent = new Intent(
+                activity,
+                ConfiguracoesActivity.class
+        );
+
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+        );
+
+        activity.startActivity(intent);
+
+        activity.overridePendingTransition(0, 0);
     }
 }
