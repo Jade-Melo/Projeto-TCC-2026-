@@ -38,6 +38,9 @@ public class SobreNosActivity extends AppCompatActivity {
         btnPerfilSobreNos = findViewById(R.id.btnPerfilSobreNos);
 
         btnPerfilSobreNos.setOnClickListener(v -> {
+            FotoPerfil.aplicarFormatoRedondo(btnPerfilSobreNos);
+            atualizarFotoPerfil();
+
 
             Intent intent = new Intent(
                     SobreNosActivity.this,
@@ -47,5 +50,23 @@ public class SobreNosActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
+    private void atualizarFotoPerfil() {
+        int usuarioId = SessaoUsuario.atual();
+
+        FotoPerfil.carregar(
+                this,
+                usuarioId,
+                btnPerfilSobreNos,
+                R.drawable.ic_perfil_grande
+        );
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        atualizarFotoPerfil();
+    }
+
 
 }

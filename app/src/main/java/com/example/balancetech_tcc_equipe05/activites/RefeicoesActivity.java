@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -38,6 +39,7 @@ public class RefeicoesActivity extends AppCompatActivity {
     private Bundle refeicoes = new Bundle();
     private IntegracaoAlimentacao.Metas metas;
     private int numeroConsulta;
+    private ImageButton btnPerfilRefeicoes;
 
     private Map<String, ArrayList<RegistroAlimentar>> registrosPorRefeicao =
             new HashMap<>();
@@ -68,9 +70,13 @@ public class RefeicoesActivity extends AppCompatActivity {
                 MenuActivity.abrir(this)
         );
 
-        findViewById(R.id.btnPerfilRefeicoes).setOnClickListener(v ->
+        btnPerfilRefeicoes = findViewById(R.id.btnPerfilRefeicoes);
+        btnPerfilRefeicoes.setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class))
         );
+
+        FotoPerfil.aplicarFormatoRedondo(btnPerfilRefeicoes);
+        atualizarFotoPerfil();
 
         for (Alimentacao.Refeicao refeicao : Alimentacao.Refeicao.values()) {
             View botao = findViewById(refeicao.botao);
@@ -91,6 +97,7 @@ public class RefeicoesActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        atualizarFotoPerfil();
 
         metas = null;
         carregarRefeicoes();
@@ -705,4 +712,17 @@ public class RefeicoesActivity extends AppCompatActivity {
     private void avisar(String mensagem) {
         Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show();
     }
+
+    private void atualizarFotoPerfil() {
+        int usuarioId = SessaoUsuario.atual();
+
+        FotoPerfil.carregar(
+                this,
+                usuarioId,
+                btnPerfilRefeicoes,
+                R.drawable.ic_perfil_grande
+        );
+    }
+
+
 }

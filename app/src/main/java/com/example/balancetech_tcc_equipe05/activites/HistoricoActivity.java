@@ -54,12 +54,15 @@ public class HistoricoActivity extends AppCompatActivity {
             );
             startActivity(intent);
         });
+
+        FotoPerfil.aplicarFormatoRedondo(btnPerfilHistorico);
+        atualizarFotoPerfil();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-
+        atualizarFotoPerfil();
         final int usuarioId = SessaoUsuario.atual();
 
         if (usuarioId <= 0) {
@@ -260,4 +263,16 @@ public class HistoricoActivity extends AppCompatActivity {
             aviso.setVisibility(View.GONE);
         }
     }
+
+    private void atualizarFotoPerfil() {
+        int usuarioId = SessaoUsuario.atual();
+
+        FotoPerfil.carregar(
+                this,
+                usuarioId,
+                btnPerfilHistorico,
+                R.drawable.ic_perfil_grande
+        );
+    }
+
 }

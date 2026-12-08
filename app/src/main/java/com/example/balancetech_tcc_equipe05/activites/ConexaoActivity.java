@@ -16,6 +16,7 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -32,6 +33,7 @@ public class ConexaoActivity extends AppCompatActivity {
 
     private BalanceApplication app;
     private Button btnConectar;
+    private ImageButton btnPerfilConexao;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -78,9 +80,13 @@ public class ConexaoActivity extends AppCompatActivity {
         );
 
         // PERFIL
-        findViewById(R.id.btnPerfilConexao).setOnClickListener(v ->
+        btnPerfilConexao = findViewById(R.id.btnPerfilConexao);
+        btnPerfilConexao.setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class))
         );
+
+        FotoPerfil.aplicarFormatoRedondo(btnPerfilConexao);
+        atualizarFotoPerfil();
 
         btnConectar = findViewById(R.id.btnConectar);
 
@@ -302,6 +308,7 @@ public class ConexaoActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        atualizarFotoPerfil();
 
         handler.removeCallbacks(atualizar);
         handler.post(atualizar);
@@ -311,5 +318,16 @@ public class ConexaoActivity extends AppCompatActivity {
     protected void onPause() {
         handler.removeCallbacks(atualizar);
         super.onPause();
+    }
+
+    private void atualizarFotoPerfil() {
+        int usuarioId = SessaoUsuario.atual();
+
+        FotoPerfil.carregar(
+                this,
+                usuarioId,
+                btnPerfilConexao,
+                R.drawable.ic_perfil_grande
+        );
     }
 }
