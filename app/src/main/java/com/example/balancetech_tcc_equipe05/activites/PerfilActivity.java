@@ -170,7 +170,7 @@ public class PerfilActivity extends AppCompatActivity {
 
             Intent intent = new Intent(
                     PerfilActivity.this,
-                    BemVindoActivity.class
+                    LoginActivity.class
             );
 
             intent.setFlags(
@@ -418,43 +418,32 @@ public class PerfilActivity extends AppCompatActivity {
     }
 
     private void mostrarPerfil(PerfilCompleto perfil) {
-
         perfilAtual = perfil;
 
         if (perfil == null) {
             return;
         }
 
-        ((TextView) findViewById(R.id.tvNome))
-                .setText(perfil.nome);
+        ((TextView) findViewById(R.id.tvNome)).setText(perfil.nome);
+        ((TextView) findViewById(R.id.tvEmail)).setText(perfil.email);
+        ((TextView) findViewById(R.id.tvIdadeGenero)).setText(
+                perfil.idade + " anos · " + perfil.genero);
+        ((TextView) findViewById(R.id.tvPesoPerfil)).setText(
+                Alimentacao.numero(perfil.peso) + " kg");
+        ((TextView) findViewById(R.id.tvAlturaPerfil)).setText(
+                perfil.altura + " cm");
+        ((TextView) findViewById(R.id.tvImcPerfil)).setText(
+                String.format(Alimentacao.PT_BR, "%.1f", perfil.imc));
+        ((TextView) findViewById(R.id.tvObjetivoPerfil)).setText(
+                perfil.objetivo);
 
-        ((TextView) findViewById(R.id.tvEmail))
-                .setText(perfil.email);
-
-        TextView dados = findViewById(R.id.tvDadosPerfil);
-
+        TextView meta = findViewById(R.id.tvMetaPerfil);
         if (perfil.metas == null) {
-            dados.setText("");
-            return;
+            meta.setText("—");
+        } else {
+            NumberFormat inteiro = NumberFormat.getIntegerInstance(Alimentacao.PT_BR);
+            meta.setText(inteiro.format(Math.round(perfil.metas.kcal)) + " kcal");
         }
-
-        NumberFormat inteiro =
-                NumberFormat.getIntegerInstance(Alimentacao.PT_BR);
-
-        dados.setText(
-                perfil.genero + " · " + perfil.idade + " anos\n"
-                        + Alimentacao.numero(perfil.peso) + " kg · "
-                        + perfil.altura + " cm · IMC "
-                        + String.format(
-                        Alimentacao.PT_BR,
-                        "%.1f",
-                        perfil.imc
-                ) + "\n"
-                        + "Objetivo: " + perfil.objetivo + "\n"
-                        + "Meta: "
-                        + inteiro.format(Math.round(perfil.metas.kcal))
-                        + " kcal por dia"
-        );
     }
 
     private void abrirEdicao() {

@@ -1,4 +1,3 @@
-
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.content.Intent;
@@ -29,9 +28,6 @@ public class HomeActivity extends AppCompatActivity {
     private ImageButton btnMenu;
     private ImageButton btnPerfilHome;
 
-    private LinearLayout btnHistorico;
-    private LinearLayout btnEvolucao;
-    private LinearLayout btnMontePrato;
 
     private LinearLayout cardCarboidratos;
     private LinearLayout cardProteina;
@@ -47,6 +43,8 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_home);
+
+        arredondarBanner();
 
         NavegacaoInferior.aplicar(this);
 
@@ -71,48 +69,6 @@ public class HomeActivity extends AppCompatActivity {
             Intent intent = new Intent(
                     HomeActivity.this,
                     PerfilActivity.class
-            );
-
-            abrirTela(intent);
-        });
-
-        // HISTÓRICO
-
-        btnHistorico = findViewById(R.id.btnHistorico);
-
-        btnHistorico.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    HomeActivity.this,
-                    HistoricoActivity.class
-            );
-
-            abrirTela(intent);
-        });
-
-        // EVOLUÇÃO
-
-        btnEvolucao = findViewById(R.id.btnEvolucao);
-
-        btnEvolucao.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    HomeActivity.this,
-                    EvolucaoActivity.class
-            );
-
-            abrirTela(intent);
-        });
-
-        // MONTE SEU PRATO
-
-        btnMontePrato = findViewById(R.id.btnMontePrato);
-
-        btnMontePrato.setOnClickListener(v -> {
-
-            Intent intent = new Intent(
-                    HomeActivity.this,
-                    MontePratoActivity.class
             );
 
             abrirTela(intent);
@@ -445,5 +401,29 @@ public class HomeActivity extends AppCompatActivity {
 
         super.finish();
         overridePendingTransition(0, 0);
+    }
+
+    // ARREDONDAR O BANNER DE BOAS-VINDAS
+    private void arredondarBanner() {
+        View imagem = findViewById(R.id.imgBanner);
+        View banner = (View) imagem.getParent();
+
+        android.view.ViewOutlineProvider contorno =
+                new android.view.ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, android.graphics.Outline outline) {
+                        float raio = 10f * getResources().getDisplayMetrics().density;
+                        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), raio);
+                    }
+                };
+
+        banner.setOutlineProvider(contorno);
+        banner.setClipToOutline(true);
+        imagem.setOutlineProvider(contorno);
+        imagem.setClipToOutline(true);
+        banner.post(() -> {
+            banner.invalidateOutline();
+            imagem.invalidateOutline();
+        });
     }
 }

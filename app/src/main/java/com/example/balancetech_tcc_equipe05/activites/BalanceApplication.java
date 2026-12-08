@@ -1,3 +1,4 @@
+
 package com.example.balancetech_tcc_equipe05.activites;
 
 import android.annotation.SuppressLint;
@@ -6,6 +7,7 @@ import android.app.Application;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothSocket;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -56,6 +58,7 @@ public class BalanceApplication extends Application
     @Override
     public void onCreate() {
         super.onCreate();
+
         AparenciaApp.inicializar(this);
 
         // Configuração global das barras do sistema.
@@ -100,19 +103,34 @@ public class BalanceApplication extends Application
         );
     }
 
+    // =========================================================
+    // CONFIGURAÇÃO GLOBAL DAS BARRAS DO SISTEMA
+    // =========================================================
+
+    @SuppressWarnings("deprecation")
     private void ajustarBarrasDoSistema(Activity activity) {
 
         Window window = activity.getWindow();
-        boolean claro = !AparenciaApp.escuro(activity);
-        WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightStatusBars(claro);
-        WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightNavigationBars(claro);
+        View decor = window.getDecorView();
 
-        // Permite que o aplicativo controle os espaços das barras.
+        boolean claro = !AparenciaApp.escuro(activity);
+
+        // Permite controlar os espaços das barras do Android.
         WindowCompat.setDecorFitsSystemWindows(window, false);
 
-        // Barras transparentes para evitar faixas de cores diferentes.
+        // Barra superior transparente.
         window.setStatusBarColor(Color.TRANSPARENT);
-        window.setNavigationBarColor(Color.TRANSPARENT);
+
+        // Barra inferior do Android totalmente preta.
+        window.setNavigationBarColor(Color.BLACK);
+
+        // Ícones da barra superior conforme o tema.
+        WindowCompat.getInsetsController(window, decor)
+                .setAppearanceLightStatusBars(claro);
+
+        // Ícones da barra inferior sempre brancos.
+        WindowCompat.getInsetsController(window, decor)
+                .setAppearanceLightNavigationBars(false);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.setNavigationBarContrastEnforced(false);
@@ -125,23 +143,49 @@ public class BalanceApplication extends Application
             return;
         }
 
-        // Guarda o padding original do layout.
+        // Preserva os espaçamentos originais.
         final int paddingEsquerdo = conteudo.getPaddingLeft();
         final int paddingSuperior = conteudo.getPaddingTop();
         final int paddingDireito = conteudo.getPaddingRight();
         final int paddingInferior = conteudo.getPaddingBottom();
 
+        // Faixa preta para versões recentes do Android.
+        final ColorDrawable faixaPreta =
+                new ColorDrawable(Color.BLACK);
+
+        decor.getOverlay().add(faixaPreta);
+
+        final int[] alturaBarra = {0};
+
+        Runnable atualizarFaixa = () -> faixaPreta.setBounds(
+                0,
+                Math.max(0, decor.getHeight() - alturaBarra[0]),
+                decor.getWidth(),
+                decor.getHeight()
+        );
+
+        decor.addOnLayoutChangeListener(
+                (v, l, t, r, b, ol, ot, or, ob) ->
+                        atualizarFaixa.run()
+        );
+
         ViewCompat.setOnApplyWindowInsetsListener(
                 conteudo,
                 (view, windowInsets) -> {
 
-                    // Identifica as barras do sistema e os recortes da tela.
                     Insets barras = windowInsets.getInsets(
                             WindowInsetsCompat.Type.systemBars()
                                     | WindowInsetsCompat.Type.displayCutout()
                     );
 
-                    // Aplica os espaços sem apagar os paddings originais.
+                    Insets navegacao = windowInsets.getInsets(
+                            WindowInsetsCompat.Type.navigationBars()
+                    );
+
+                    alturaBarra[0] = navegacao.bottom;
+
+                    // Impede que o conteúdo fique atrás
+                    // das barras do sistema.
                     view.setPadding(
                             paddingEsquerdo + barras.left,
                             paddingSuperior + barras.top,
@@ -149,21 +193,29 @@ public class BalanceApplication extends Application
                             paddingInferior + barras.bottom
                     );
 
+                    atualizarFaixa.run();
+
                     return windowInsets;
                 }
         );
 
-        // Solicita a aplicação dos espaços na tela.
         ViewCompat.requestApplyInsets(conteudo);
     }
+
+    // =========================================================
+    // STATUS E PESO DA BALANÇA
+    // =========================================================
 
     public String statusAtual() {
         return status;
     }
 
     public Double pesoAtual() {
+
         if (!simulando &&
-                System.currentTimeMillis() - ultimaLeituraMs > VALIDADE_LEITURA_MS) {
+                System.currentTimeMillis() - ultimaLeituraMs
+                        > VALIDADE_LEITURA_MS) {
+
             return null;
         }
 
@@ -176,23 +228,33 @@ public class BalanceApplication extends Application
 
     @Override
     public Double pesoEstavelGramas() {
+
         if (simulando) {
             return ultimoPeso;
         }
 
-        if (System.currentTimeMillis() - ultimaLeituraMs > VALIDADE_LEITURA_MS) {
+        if (System.currentTimeMillis() - ultimaLeituraMs
+                > VALIDADE_LEITURA_MS) {
+
             return null;
         }
 
         return pesoEstavel;
     }
 
+    // =========================================================
+    // TARA DA BALANÇA
+    // =========================================================
+
     @Override
     public synchronized boolean solicitarTara() {
+
         if (simulando) {
+
             ultimoPeso = 0.0;
             pesoEstavel = 0.0;
             ultimaLeituraMs = System.currentTimeMillis();
+
             return true;
         }
 
@@ -201,7 +263,11 @@ public class BalanceApplication extends Application
         }
 
         try {
-            saidaAtual.write("T\n".getBytes(StandardCharsets.UTF_8));
+
+            saidaAtual.write(
+                    "T\n".getBytes(StandardCharsets.UTF_8)
+            );
+
             saidaAtual.flush();
 
             pesoEstavel = null;
@@ -211,14 +277,24 @@ public class BalanceApplication extends Application
             return true;
 
         } catch (IOException erro) {
+
             desconectar();
+
             return false;
         }
     }
 
+    // =========================================================
+    // SIMULAÇÃO DE PESO
+    // =========================================================
+
     public synchronized void simular(double peso) {
+
         if (!Alimentacao.positivo(peso) || peso > 5000.0) {
-            throw new IllegalArgumentException("Peso inválido para simulação");
+
+            throw new IllegalArgumentException(
+                    "Peso inválido para simulação"
+            );
         }
 
         encerrarConexaoFisica();
@@ -228,11 +304,18 @@ public class BalanceApplication extends Application
         pesoEstavel = peso;
         ultimaLeituraMs = System.currentTimeMillis();
 
-        status = "Simulação ativa (" + Alimentacao.numero(peso) + " g)";
+        status = "Simulação ativa ("
+                + Alimentacao.numero(peso)
+                + " g)";
     }
+
+    // =========================================================
+    // CONEXÃO BLUETOOTH
+    // =========================================================
 
     @SuppressLint("MissingPermission")
     public synchronized void conectar(BluetoothDevice dispositivo) {
+
         if (dispositivo == null) {
             return;
         }
@@ -246,34 +329,51 @@ public class BalanceApplication extends Application
         status = "Conectando a " + nome + "...";
 
         threadLeitura = new Thread(() -> {
+
             try {
+
                 BluetoothSocket socket =
-                        dispositivo.createRfcommSocketToServiceRecord(SPP_UUID);
+                        dispositivo.createRfcommSocketToServiceRecord(
+                                SPP_UUID
+                        );
 
                 socket.connect();
 
                 synchronized (BalanceApplication.this) {
+
                     socketAtual = socket;
                     saidaAtual = socket.getOutputStream();
+
                     status = "Conectado a " + nome;
                 }
 
                 lerFluxoBluetooth(socket);
 
             } catch (Exception erro) {
+
                 synchronized (BalanceApplication.this) {
+
                     if (!simulando) {
+
                         status = "Falha ao conectar com " + nome;
+
                         encerrarConexaoFisica();
                     }
                 }
             }
+
         }, "balance-bt-leitura");
 
         threadLeitura.start();
     }
 
-    private void lerFluxoBluetooth(BluetoothSocket socket) throws IOException {
+    // =========================================================
+    // LEITURA DO BLUETOOTH
+    // =========================================================
+
+    private void lerFluxoBluetooth(BluetoothSocket socket)
+            throws IOException {
+
         BufferedReader leitor = new BufferedReader(
                 new InputStreamReader(
                         socket.getInputStream(),
@@ -296,6 +396,7 @@ public class BalanceApplication extends Application
             }
 
             try {
+
                 double valor = Double.parseDouble(limpa);
 
                 if (valor < 0) {
@@ -309,7 +410,12 @@ public class BalanceApplication extends Application
         }
     }
 
+    // =========================================================
+    // ESTABILIZAÇÃO DO PESO
+    // =========================================================
+
     private void registrarLeitura(double valor) {
+
         long agora = System.currentTimeMillis();
 
         ultimoPeso = valor;
@@ -322,31 +428,45 @@ public class BalanceApplication extends Application
             inicioEstavelMs = agora;
             pesoEstavel = null;
 
-        } else if (agora - inicioEstavelMs >= TEMPO_ESTABILIZACAO_MS) {
+        } else if (agora - inicioEstavelMs
+                >= TEMPO_ESTABILIZACAO_MS) {
+
             pesoEstavel = valor;
         }
     }
 
+    // =========================================================
+    // DESCONEXÃO DA BALANÇA
+    // =========================================================
+
     public synchronized void desconectar() {
+
         simulando = false;
+
         encerrarConexaoFisica();
+
         status = "Desconectado";
     }
 
     private void encerrarConexaoFisica() {
+
         ultimoPeso = null;
         pesoEstavel = null;
         pesoReferenciaEstavel = null;
         inicioEstavelMs = 0L;
 
         if (threadLeitura != null) {
+
             threadLeitura.interrupt();
             threadLeitura = null;
         }
 
         if (saidaAtual != null) {
+
             try {
+
                 saidaAtual.close();
+
             } catch (IOException ignorado) {
             }
 
@@ -354,8 +474,11 @@ public class BalanceApplication extends Application
         }
 
         if (socketAtual != null) {
+
             try {
+
                 socketAtual.close();
+
             } catch (IOException ignorado) {
             }
 
@@ -363,8 +486,13 @@ public class BalanceApplication extends Application
         }
     }
 
+    // =========================================================
+    // REGISTROS ALIMENTARES
+    // =========================================================
+
     @Override
     public Registros registrosAtuais() {
+
         final int usuarioId = SessaoUsuario.atual();
 
         if (usuarioId <= 0) {
@@ -372,13 +500,16 @@ public class BalanceApplication extends Application
         }
 
         return registro -> {
+
             RegistroAlimentar entidade = new RegistroAlimentar();
 
             entidade.usuarioId = usuarioId;
             entidade.id = registro.id;
             entidade.refeicao = registro.refeicao;
             entidade.horarioMillis = registro.horarioMillis;
-            entidade.porcoesJson = serializarPorcoes(registro.porcoes);
+
+            entidade.porcoesJson =
+                    serializarPorcoes(registro.porcoes);
 
             AppDatabase.getDatabase(getApplicationContext())
                     .registroAlimentarDao()
@@ -386,12 +517,17 @@ public class BalanceApplication extends Application
         };
     }
 
+    // =========================================================
+    // SERIALIZAÇÃO DAS PORÇÕES
+    // =========================================================
+
     private static String serializarPorcoes(List<Porcao> porcoes)
             throws JSONException {
 
         JSONArray array = new JSONArray();
 
         for (Porcao p : porcoes) {
+
             JSONObject obj = new JSONObject();
 
             obj.put("codigoTaco", p.codigoTaco);
@@ -409,7 +545,14 @@ public class BalanceApplication extends Application
         return array.toString();
     }
 
-    public static List<Bundle> lerPorcoes(RegistroAlimentar registro) {
+    // =========================================================
+    // LEITURA DAS PORÇÕES SALVAS
+    // =========================================================
+
+    public static List<Bundle> lerPorcoes(
+            RegistroAlimentar registro
+    ) {
+
         List<Bundle> lista = new ArrayList<>();
 
         if (registro == null || registro.porcoesJson == null) {
@@ -417,21 +560,55 @@ public class BalanceApplication extends Application
         }
 
         try {
-            JSONArray array = new JSONArray(registro.porcoesJson);
+
+            JSONArray array =
+                    new JSONArray(registro.porcoesJson);
 
             for (int i = 0; i < array.length(); i++) {
+
                 JSONObject obj = array.getJSONObject(i);
 
                 Bundle b = new Bundle();
 
-                b.putInt("codigoTaco", obj.optInt("codigoTaco"));
-                b.putString("nome", obj.optString("nome"));
-                b.putDouble("gramas", obj.optDouble("gramas"));
-                b.putBoolean("pesoDaBalanca", obj.optBoolean("pesoDaBalanca"));
-                b.putDouble("kcal", obj.optDouble("kcal"));
-                b.putDouble("proteina", obj.optDouble("proteina"));
-                b.putDouble("carboidratos", obj.optDouble("carboidratos"));
-                b.putDouble("gordura", obj.optDouble("gordura"));
+                b.putInt(
+                        "codigoTaco",
+                        obj.optInt("codigoTaco")
+                );
+
+                b.putString(
+                        "nome",
+                        obj.optString("nome")
+                );
+
+                b.putDouble(
+                        "gramas",
+                        obj.optDouble("gramas")
+                );
+
+                b.putBoolean(
+                        "pesoDaBalanca",
+                        obj.optBoolean("pesoDaBalanca")
+                );
+
+                b.putDouble(
+                        "kcal",
+                        obj.optDouble("kcal")
+                );
+
+                b.putDouble(
+                        "proteina",
+                        obj.optDouble("proteina")
+                );
+
+                b.putDouble(
+                        "carboidratos",
+                        obj.optDouble("carboidratos")
+                );
+
+                b.putDouble(
+                        "gordura",
+                        obj.optDouble("gordura")
+                );
 
                 lista.add(b);
             }

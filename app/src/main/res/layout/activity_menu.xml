@@ -2,7 +2,6 @@
 
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
@@ -79,35 +78,71 @@
 
             </LinearLayout>
 
+            <!-- DIVISÓRIA DO PERFIL -->
+
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/bt_border" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- TÍTULO NAVEGAÇÃO -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:layout_marginBottom="5dp"
-                android:text="PREFERÊNCIAS"
-                android:textColor="@color/bt_secondary"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
+                android:layout_marginBottom="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="NAVEGAÇÃO"
+                    android:textColor="#57905C"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="#57905C" />
+
+            </LinearLayout>
+
+            <!-- INÍCIO -->
+
+            <LinearLayout
+                android:id="@+id/menuHome"
+                style="@style/BalanceMenuButton">
+
+                <ImageView
+                    style="@style/BalanceMenuIcon"
+                    android:src="@drawable/ic_home"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    style="@style/BalanceMenuText"
+                    android:text="Início" />
+
+            </LinearLayout>
 
             <!-- CONECTAR BALANÇA -->
 
             <LinearLayout
                 android:id="@+id/menuBalanca"
-                style="@style/MenuItem">
+                style="@style/BalanceMenuButton">
 
                 <ImageView
-                    style="@style/MenuIcon"
+                    style="@style/BalanceMenuIcon"
                     android:src="@drawable/ic_balanca"
                     android:importantForAccessibility="no" />
 
                 <TextView
-                    style="@style/MenuText"
+                    style="@style/BalanceMenuText"
                     android:text="Conectar balança" />
 
             </LinearLayout>
@@ -116,15 +151,15 @@
 
             <LinearLayout
                 android:id="@+id/menuRefeicoes"
-                style="@style/MenuItem">
+                style="@style/BalanceMenuButton">
 
                 <ImageView
-                    style="@style/MenuIcon"
+                    style="@style/BalanceMenuIcon"
                     android:src="@drawable/ic_refeicoes"
                     android:importantForAccessibility="no" />
 
                 <TextView
-                    style="@style/MenuText"
+                    style="@style/BalanceMenuText"
                     android:text="Minhas refeições" />
 
             </LinearLayout>
@@ -133,16 +168,15 @@
 
             <LinearLayout
                 android:id="@+id/menuConfiguracoes"
-                style="@style/MenuItem">
+                style="@style/BalanceMenuButton">
 
                 <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@android:drawable/ic_menu_preferences"
-                    android:background="#FFFFFF"
+                    style="@style/BalanceMenuIcon"
+                    android:src="@drawable/ic_configuracoes"
                     android:importantForAccessibility="no" />
 
                 <TextView
-                    style="@style/MenuText"
+                    style="@style/BalanceMenuText"
                     android:text="Configurações" />
 
             </LinearLayout>
@@ -151,15 +185,15 @@
 
             <LinearLayout
                 android:id="@+id/btnSobreNos"
-                style="@style/MenuItem">
+                style="@style/BalanceMenuButton">
 
                 <ImageView
-                    style="@style/MenuIcon"
+                    style="@style/BalanceMenuIcon"
                     android:src="@drawable/ic_sobre_nos"
                     android:importantForAccessibility="no" />
 
                 <TextView
-                    style="@style/MenuText"
+                    style="@style/BalanceMenuText"
                     android:text="Sobre nós" />
 
             </LinearLayout>
@@ -168,16 +202,15 @@
 
             <LinearLayout
                 android:id="@+id/menuAjuda"
-                style="@style/MenuItem">
+                style="@style/BalanceMenuButton">
 
                 <ImageView
-                    style="@style/MenuIcon"
-                    android:src="@android:drawable/ic_menu_help"
-                    android:background="#FFFFFF"
+                    style="@style/BalanceMenuIcon"
+                    android:src="@drawable/ic_ajuda"
                     android:importantForAccessibility="no" />
 
                 <TextView
-                    style="@style/MenuText"
+                    style="@style/BalanceMenuText"
                     android:text="Ajuda e suporte" />
 
             </LinearLayout>
@@ -187,39 +220,24 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="22dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="16dp"
                 android:background="@color/bt_border" />
 
             <!-- SAIR DA CONTA -->
 
             <LinearLayout
                 android:id="@+id/menuSair"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="8dp"
-                android:paddingEnd="8dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true">
+                style="@style/BalanceMenuLogout">
 
                 <ImageView
-                    android:layout_width="23dp"
-                    android:layout_height="23dp"
-                    android:src="@android:drawable/ic_lock_power_off"
-                    android:background="#D94343"
-                    tools:ignore="UseAppTint" />
+                    style="@style/BalanceMenuIcon"
+                    android:src="@drawable/ic_sair"
+                    android:importantForAccessibility="no" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Sair da conta"
-                    android:textColor="@color/bt_error"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    style="@style/BalanceMenuText"
+                    android:text="Sair da conta" />
 
             </LinearLayout>
 
